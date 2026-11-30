@@ -1,6 +1,6 @@
 <template>
   <section :class="['kanban-server-loading', { 'kanban-server-loading--dark': isDark }]">
-    <p class="kanban-server-loading__notice" role="status" aria-live="polite">
+    <p :class="SERVER_NOTICE_CLASS" role="status" aria-live="polite">
       {{ notification }}
     </p>
     <RevoGrid
@@ -26,6 +26,7 @@ import { currentTheme, observeCurrentTheme } from '../../theme';
 import {
   createKanbanServerConfig,
   KANBAN_SERVER_COLUMNS,
+  SERVER_NOTICE_CLASS,
   type ServerCard,
 } from './kanban-server-loading.shared';
 import './kanban-server-loading.scss';
