@@ -83,3 +83,25 @@ test('completes the visible showcase workflow and creates the first card on an e
   await verifyShowcaseWorkflow(page);
   expect(errors).toEqual([]);
 });
+
+test('medium priority badge has readable dark contrast', async ({ page }) => {
+  await page.goto('/?example=performance');
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  const badge = page.locator('.kanban-board-priority--medium').first();
+  await expect(badge).toBeVisible({ timeout: 20_000 });
+  const contrast = await badge.evaluate(element => {
+    const luminance = (color: string) => {
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+      const context = canvas.getContext('2d')!; context.fillStyle = color; context.fillRect(0, 0, 1, 1);
+      const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].slice(0, 3).map(value => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const style = getComputedStyle(element);
+    const fg = luminance(style.color), bg = luminance(style.backgroundColor);
+    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+  });
+  expect(contrast).toBeGreaterThanOrEqual(4.5);
+});
