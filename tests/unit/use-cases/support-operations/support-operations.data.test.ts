@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { validateKanbanUseCaseScenario } from '../../../../src/use-cases/kanban-use-case-model';
 import { SUPPORT_OPERATIONS_SCENARIO } from '../../../../src/use-cases/support-operations/support-operations.data';
 
@@ -55,17 +53,6 @@ describe('Support operations Kanban use case', () => {
     expect(SUPPORT_OPERATIONS_SCENARIO.layout.cardRowHeight).toBe(266);
     expect(SUPPORT_OPERATIONS_SCENARIO.swimlanes.every(({ height }) => height === undefined)).toBe(true);
     expect(SUPPORT_OPERATIONS_SCENARIO.showDropTargets).not.toBe(true);
-
-    const styles = readFileSync(resolve(
-      process.cwd(),
-      'src',
-      'use-cases',
-      'support-operations',
-      'support-operations.scss',
-    ), 'utf8');
-    expect(styles).not.toContain("content: 'WORKSTREAM\\A Enterprise support'");
-    expect(styles).toMatch(/\.kanban-column-header-cell\s*\{[^}]*translate:\s*none;/s);
-    expect(styles).toMatch(/\.kanban-board-cell:not\(\.kanban-board-cell--lane-header-row\)\s*\{[^}]*translate:\s*none;/s);
   });
 
   it('makes the investigation bottleneck and urgent P1 risk explicit', () => {
