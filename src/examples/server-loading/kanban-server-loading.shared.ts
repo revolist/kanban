@@ -1,4 +1,7 @@
 import type { ColumnRegular } from '@revolist/revogrid';
+import { badgeClassName } from '@revolist/ui/native';
+
+export const SERVER_NOTICE_CLASS = `kanban-server-loading__notice ${badgeClassName({ variant: 'neutral', shape: 'rounded' })}`;
 
 export interface ServerCard {
   id: string;

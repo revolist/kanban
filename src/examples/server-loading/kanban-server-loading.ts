@@ -4,6 +4,7 @@ import { currentTheme, observeCurrentTheme } from '../../theme';
 import {
   createKanbanServerConfig,
   KANBAN_SERVER_COLUMNS,
+  SERVER_NOTICE_CLASS,
   type ServerCard,
 } from './kanban-server-loading.shared';
 import './kanban-server-loading.scss';
@@ -17,7 +18,7 @@ export function load(parentSelector: string, rows: ServerCard[] = []) {
   const wrapper = document.createElement('section');
   wrapper.className = 'kanban-server-loading';
   const notification = document.createElement('p');
-  notification.className = 'kanban-server-loading__notice';
+  notification.className = SERVER_NOTICE_CLASS;
   notification.role = 'status';
   notification.ariaLive = 'polite';
   notification.textContent = 'Waiting for server…';

@@ -6,6 +6,7 @@ import { currentTheme, observeCurrentTheme } from '../../theme';
 import {
   createKanbanServerConfig,
   KANBAN_SERVER_COLUMNS,
+  SERVER_NOTICE_CLASS,
   type ServerCard,
 } from './kanban-server-loading.shared';
 
@@ -18,7 +19,7 @@ import {
   encapsulation: ViewEncapsulation.None,
   template: `
     <section class="kanban-server-loading" [class.kanban-server-loading--dark]="isDark">
-      <p class="kanban-server-loading__notice" role="status" aria-live="polite">{{ notification }}</p>
+      <p [class]="noticeClass" role="status" aria-live="polite">{{ notification }}</p>
       <revo-grid
         class="kanban-server-loading__grid"
         [hideAttribution]="true"
@@ -37,6 +38,7 @@ import {
 export class KanbanServerLoadingGridComponent implements OnDestroy {
   @Input() rows: ServerCard[] = [];
   notification = 'Waiting for server…';
+  readonly noticeClass = SERVER_NOTICE_CLASS;
   readonly columns = KANBAN_SERVER_COLUMNS;
   readonly plugins = [KanbanPlugin];
   readonly columnTypes = {};

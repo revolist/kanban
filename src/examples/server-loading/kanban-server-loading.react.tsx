@@ -6,6 +6,7 @@ import { currentTheme, observeCurrentTheme } from '../../theme';
 import {
   createKanbanServerConfig,
   KANBAN_SERVER_COLUMNS,
+  SERVER_NOTICE_CLASS,
   type ServerCard,
 } from './kanban-server-loading.shared';
 import './kanban-server-loading.scss';
@@ -25,7 +26,7 @@ export default function KanbanServerLoading({ rows }: { rows?: ServerCard[] }) {
   useEffect(() => observeCurrentTheme(setIsDark), []);
 
   return <section className={`kanban-server-loading${isDark ? ' kanban-server-loading--dark' : ''}`}>
-    <p ref={notification} className="kanban-server-loading__notice" role="status" aria-live="polite">
+    <p ref={notification} className={SERVER_NOTICE_CLASS} role="status" aria-live="polite">
       Waiting for server…
     </p>
     <RevoGrid
