@@ -118,3 +118,7 @@ html[data-theme='dark'] .kanban-board__grid,
 }
 
 @media (max-width: 720px) { .kanban-board { min-height: 580px; } }
+
+:is(html[data-theme='dark'], :root.dark) .kanban-board__grid .kanban-board-priority--medium {
+  color: var(--rv-ui-accent-text, #a5b4fc);
+}
