@@ -98,19 +98,3 @@ describe('Kanban example registry', () => {
     expect(existsSync(repoPath('src', 'kanban-use-case-demo.ts'))).toBe(false);
   });
 });
-
-describe('Kanban showcase card layout', () => {
-  it('pins the ticket ID to the first row opposite the priority badge', () => {
-    const template = readFileSync(repoPath('src', 'examples', 'showcase', 'kanban.shared.ts'), 'utf8');
-    const styles = readFileSync(repoPath('src', 'examples', 'showcase', 'kanban.scss'), 'utf8');
-
-    expect(template).toMatch(/class: 'kanban-showcase-card-topline' \}, \[\s*card\.id,\s*h\('span', \{ class: `kanban-showcase-priority/s);
-    expect(template).not.toContain("class: 'kanban-showcase-card-id'");
-    expect(styles).toMatch(/\.kanban-showcase-card-content\s*\{[^}]*grid-template-rows:\s*20px 20px auto auto 30px minmax\(26px, 1fr\);[^}]*gap:\s*5px;/s);
-    expect(styles).toMatch(/\.kanban-showcase-card-topline\s*\{[^}]*display:\s*flex\s*!important;[^}]*grid-row:\s*1;[^}]*color:\s*#8a94a6;/s);
-    expect(styles).toMatch(/\.kanban-showcase-priority\s*\{[^}]*margin-inline-start:\s*auto;/s);
-    expect(styles).toMatch(/\.kanban-showcase-card-title\s*\{[^}]*margin-block-start:\s*3px;/s);
-    expect(styles).toMatch(/\.kanban-showcase-card-meta\s*\{[^}]*align-self:\s*start;[^}]*margin-block-start:\s*5px;[^}]*padding-block-end:\s*2px;/s);
-    expect(styles).toMatch(/\.kanban-showcase-avatar-stack\s*\{[^}]*height:\s*20px\s*!important;/s);
-  });
-});

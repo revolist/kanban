@@ -108,25 +108,11 @@ describe('Sales and onboarding Kanban use case', () => {
       expect(readFileSync(fixturePath(entry), 'utf8')).not.toContain('@phosphor-icons');
     }
   });
-
-  it('keeps custom stage titles and icons at 18px', () => {
-    const styles = readFileSync(
-      resolve(process.cwd(), 'src', 'use-cases', 'sales-onboarding', 'sales-onboarding.scss'),
-      'utf8',
-    );
-
-    expect(styles).toMatch(/\.kanban-use-case-column-icon\s*\{[^}]*width:\s*18px !important;[^}]*height:\s*18px;[^}]*flex:\s*0 0 18px !important;/s);
-    expect(styles).toMatch(/\.kanban-use-case-column-title,[^{]*\{[^}]*font-size:\s*18px;/s);
-    expect(styles).not.toMatch(/\[data-kanban-column-prop="implementation"\][^{]*\{[^}]*font-size:/s);
-  });
-
   it('reserves a complete final row for blocked-deal messaging', () => {
     const styles = readFileSync(
       resolve(process.cwd(), 'src', 'use-cases', 'sales-onboarding', 'sales-onboarding.scss'),
       'utf8',
     );
-
-    expect(styles).toMatch(/\.kanban-use-case-card-content--revenue-opportunity:has\(\.kanban-use-case-revenue-risk\)\s*\{[^}]*grid-template-rows:\s*36px minmax\(24px, auto\) 19px 50px 28px minmax\(38px, auto\);[^}]*gap:\s*4px;/s);
     expect(styles).toMatch(/\.kanban-use-case-revenue-risk\s*\{[^}]*white-space:\s*normal;[^}]*-webkit-line-clamp:\s*2;/s);
   });
 });

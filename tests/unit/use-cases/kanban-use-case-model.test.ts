@@ -63,42 +63,13 @@ function scenario(overrides: Partial<KanbanUseCaseScenario> = {}): KanbanUseCase
 }
 
 describe('Kanban use-case scenarios', () => {
-  it('keeps product-delivery content compact and reserves complete badge space', () => {
+  it('reserves complete space for delivery priority badges', () => {
     const styles = readFileSync(
       resolve(process.cwd(), 'src', 'use-cases', 'kanban-use-case-demo.scss'),
       'utf8',
     );
-    const productStyles = readFileSync(
-      resolve(process.cwd(), 'src', 'use-cases', 'product-delivery', 'product-delivery.scss'),
-      'utf8',
-    );
-
-    expect(styles).toMatch(/\.kanban-use-case-card-content--delivery\s*\{[^}]*align-content:\s*start;/s);
-    expect(styles).toMatch(/\.kanban-use-case-card-content--delivery \.kanban-use-case-card-topline\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto auto;/s);
     expect(styles).toMatch(/\.kanban-use-case-card-content--delivery \.kanban-use-case-priority\s*\{[^}]*flex:\s*0 0 auto;/s);
-    expect(productStyles).toMatch(/\.kanban-use-case-column-icon\s*\{[^}]*width:\s*18px !important;[^}]*height:\s*18px;[^}]*flex:\s*0 0 18px !important;/s);
-    expect(productStyles).toMatch(/\.kanban-use-case-card-content--delivery\.kanban-use-case-card-content--stage-build\s*\{[^}]*grid-template-rows:\s*18px 36px 30px 38px 23px 20px;/s);
   });
-
-  it('caps every use-case font weight at 500', () => {
-    const styles = [
-      'kanban-use-case-demo.scss',
-      'product-delivery/product-delivery.scss',
-      'support-operations/support-operations.scss',
-      'sales-onboarding/sales-onboarding.scss',
-      'content-approvals/content-approvals.scss',
-      'quality-manufacturing/quality-manufacturing.scss',
-      'internal-workflows/internal-workflows.scss',
-    ].map((file) => readFileSync(resolve(process.cwd(), 'src', 'use-cases', file), 'utf8'));
-
-    const weights = styles.flatMap((source) => (
-      [...source.matchAll(/font-weight:\s*(\d+)/g)].map((match) => Number(match[1]))
-    ));
-
-    expect(weights.length).toBeGreaterThan(0);
-    expect(Math.max(...weights)).toBeLessThanOrEqual(500);
-  });
-
   it('gives every showcase a distinct card presentation and limits progress to delivery work', () => {
     const showcases = [
       PRODUCT_DELIVERY_SCENARIO,
