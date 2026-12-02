@@ -81,12 +81,12 @@ grid.source = [
 
 The component uses the same board configuration across supported frameworks.
 
-| Framework | Integration source | Start command |
-| --- | --- | --- |
-| Vanilla TypeScript | [`src/examples/showcase/kanban.ts`](./src/examples/showcase/kanban.ts) | `pnpm dev` |
-| React | [`src/examples/showcase/kanban.react.tsx`](./src/examples/showcase/kanban.react.tsx) | `pnpm dev:react` |
-| Vue 3 | [`src/examples/showcase/kanban.vue`](./src/examples/showcase/kanban.vue) | `pnpm dev:vue` |
-| Angular | [`src/examples/showcase/kanban.angular.ts`](./src/examples/showcase/kanban.angular.ts) | `pnpm dev:angular` |
+| Framework          | Integration source                                                                     | Start command      |
+| ------------------ | -------------------------------------------------------------------------------------- | ------------------ |
+| Vanilla TypeScript | [`src/examples/showcase/kanban.ts`](./src/examples/showcase/kanban.ts)                 | `pnpm dev`         |
+| React              | [`src/examples/showcase/kanban.react.tsx`](./src/examples/showcase/kanban.react.tsx)   | `pnpm dev:react`   |
+| Vue 3              | [`src/examples/showcase/kanban.vue`](./src/examples/showcase/kanban.vue)               | `pnpm dev:vue`     |
+| Angular            | [`src/examples/showcase/kanban.angular.ts`](./src/examples/showcase/kanban.angular.ts) | `pnpm dev:angular` |
 
 Run `pnpm check:starters` for strict TypeScript/Vue checks against the installed packages.
 `pnpm build:frameworks` runs that gate before building all four integrations.
@@ -117,17 +117,17 @@ pnpm dev
 Open [http://localhost:5173/](http://localhost:5173/). Add an `example` query
 parameter to run another Kanban workflow:
 
-| Example | Live | Local URL | Source |
-| --- | --- | --- | --- |
-| Workflow board | [Open](https://kanban.rv-grid.com/) | [Default view](http://localhost:5173/) | [`src/examples/showcase/kanban.ts`](./src/examples/showcase/kanban.ts) |
-| 50,000 local cards | [Open](https://kanban.rv-grid.com/?example=performance) | [`?example=performance`](http://localhost:5173/?example=performance) | [`src/examples/performance/kanban-board.ts`](./src/examples/performance/kanban-board.ts) |
-| 100,000 remote cards | [Open](https://kanban.rv-grid.com/?example=server-loading) | [`?example=server-loading`](http://localhost:5173/?example=server-loading) | [`src/examples/server-loading/kanban-server-loading.ts`](./src/examples/server-loading/kanban-server-loading.ts) |
-| Product delivery | [Open](https://kanban.rv-grid.com/?example=product-delivery) | [`?example=product-delivery`](http://localhost:5173/?example=product-delivery) | [`src/use-cases/product-delivery/product-delivery.ts`](./src/use-cases/product-delivery/product-delivery.ts) |
-| Support operations | [Open](https://kanban.rv-grid.com/?example=support-operations) | [`?example=support-operations`](http://localhost:5173/?example=support-operations) | [`src/use-cases/support-operations/support-operations.ts`](./src/use-cases/support-operations/support-operations.ts) |
-| Sales onboarding | [Open](https://kanban.rv-grid.com/?example=sales-onboarding) | [`?example=sales-onboarding`](http://localhost:5173/?example=sales-onboarding) | [`src/use-cases/sales-onboarding/sales-onboarding.ts`](./src/use-cases/sales-onboarding/sales-onboarding.ts) |
-| Content approvals | [Open](https://kanban.rv-grid.com/?example=content-approvals) | [`?example=content-approvals`](http://localhost:5173/?example=content-approvals) | [`src/use-cases/content-approvals/content-approvals.ts`](./src/use-cases/content-approvals/content-approvals.ts) |
+| Example               | Live                                                              | Local URL                                                                                | Source                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Workflow board        | [Open](https://kanban.rv-grid.com/)                               | [Default view](http://localhost:5173/)                                                   | [`src/examples/showcase/kanban.ts`](./src/examples/showcase/kanban.ts)                                                           |
+| 50,000 local cards    | [Open](https://kanban.rv-grid.com/?example=performance)           | [`?example=performance`](http://localhost:5173/?example=performance)                     | [`src/examples/performance/kanban-board.ts`](./src/examples/performance/kanban-board.ts)                                         |
+| 100,000 remote cards  | [Open](https://kanban.rv-grid.com/?example=server-loading)        | [`?example=server-loading`](http://localhost:5173/?example=server-loading)               | [`src/examples/server-loading/kanban-server-loading.ts`](./src/examples/server-loading/kanban-server-loading.ts)                 |
+| Product delivery      | [Open](https://kanban.rv-grid.com/?example=product-delivery)      | [`?example=product-delivery`](http://localhost:5173/?example=product-delivery)           | [`src/use-cases/product-delivery/product-delivery.ts`](./src/use-cases/product-delivery/product-delivery.ts)                     |
+| Support operations    | [Open](https://kanban.rv-grid.com/?example=support-operations)    | [`?example=support-operations`](http://localhost:5173/?example=support-operations)       | [`src/use-cases/support-operations/support-operations.ts`](./src/use-cases/support-operations/support-operations.ts)             |
+| Sales onboarding      | [Open](https://kanban.rv-grid.com/?example=sales-onboarding)      | [`?example=sales-onboarding`](http://localhost:5173/?example=sales-onboarding)           | [`src/use-cases/sales-onboarding/sales-onboarding.ts`](./src/use-cases/sales-onboarding/sales-onboarding.ts)                     |
+| Content approvals     | [Open](https://kanban.rv-grid.com/?example=content-approvals)     | [`?example=content-approvals`](http://localhost:5173/?example=content-approvals)         | [`src/use-cases/content-approvals/content-approvals.ts`](./src/use-cases/content-approvals/content-approvals.ts)                 |
 | Quality manufacturing | [Open](https://kanban.rv-grid.com/?example=quality-manufacturing) | [`?example=quality-manufacturing`](http://localhost:5173/?example=quality-manufacturing) | [`src/use-cases/quality-manufacturing/quality-manufacturing.ts`](./src/use-cases/quality-manufacturing/quality-manufacturing.ts) |
-| Internal workflows | [Open](https://kanban.rv-grid.com/?example=internal-workflows) | [`?example=internal-workflows`](http://localhost:5173/?example=internal-workflows) | [`src/use-cases/internal-workflows/internal-workflows.ts`](./src/use-cases/internal-workflows/internal-workflows.ts) |
+| Internal workflows    | [Open](https://kanban.rv-grid.com/?example=internal-workflows)    | [`?example=internal-workflows`](http://localhost:5173/?example=internal-workflows)       | [`src/use-cases/internal-workflows/internal-workflows.ts`](./src/use-cases/internal-workflows/internal-workflows.ts)             |
 
 The same query parameter works with `pnpm dev:react`, `pnpm dev:vue`, and
 `pnpm dev:angular`.

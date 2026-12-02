@@ -21,7 +21,14 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     ...(mode === 'angular' ? [angular()] : []),
     react(),
-    vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('revo-') || tag.startsWith('revogr-') } } }),
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) =>
+            tag.startsWith('revo-') || tag.startsWith('revogr-'),
+        },
+      },
+    }),
   ],
   test: {
     environment: 'jsdom',

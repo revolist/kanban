@@ -9,11 +9,15 @@ import {
 
 describe('Kanban use-case plugins', () => {
   it('cancels workflow-column dragging only for the opted-out scenario', () => {
-    expect(createKanbanUseCasePlugins(INTERNAL_WORKFLOWS_SCENARIO)).toHaveLength(2);
+    expect(
+      createKanbanUseCasePlugins(INTERNAL_WORKFLOWS_SCENARIO),
+    ).toHaveLength(2);
     expect(createKanbanUseCasePlugins(INTERNAL_WORKFLOWS_SCENARIO)[0]).toBe(
       DisableKanbanColumnMovePlugin,
     );
-    expect(createKanbanUseCasePlugins(PRODUCT_DELIVERY_SCENARIO)).toHaveLength(1);
+    expect(createKanbanUseCasePlugins(PRODUCT_DELIVERY_SCENARIO)).toHaveLength(
+      1,
+    );
 
     const grid = document.createElement('revo-grid') as HTMLRevoGridElement;
     const plugin = new DisableKanbanColumnMovePlugin(

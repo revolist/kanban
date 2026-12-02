@@ -1,4 +1,10 @@
-import { ChangeDetectorRef, Component, Input, NO_ERRORS_SCHEMA, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  Input,
+  NO_ERRORS_SCHEMA,
+  ViewEncapsulation,
+} from '@angular/core';
 import type { OnDestroy } from '@angular/core';
 import { RevoGrid } from '@revolist/angular-datagrid';
 import { KanbanPlugin } from '@revolist/kanban';
@@ -18,8 +24,13 @@ import {
   styleUrls: ['./kanban-server-loading.scss'],
   encapsulation: ViewEncapsulation.None,
   template: `
-    <section class="kanban-server-loading" [class.kanban-server-loading--dark]="isDark">
-      <p [class]="noticeClass" role="status" aria-live="polite">{{ notification }}</p>
+    <section
+      class="kanban-server-loading"
+      [class.kanban-server-loading--dark]="isDark"
+    >
+      <p [class]="noticeClass" role="status" aria-live="polite">
+        {{ notification }}
+      </p>
       <revo-grid
         class="kanban-server-loading__grid"
         [hideAttribution]="true"

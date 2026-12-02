@@ -18,9 +18,16 @@ describe('50K cards board fixture', () => {
     }
 
     expect(rows).toHaveLength(KANBAN_BOARD_ITEM_COUNT);
-    expect(new Set(rows.map(({ id }) => id)).size).toBe(KANBAN_BOARD_ITEM_COUNT);
+    expect(new Set(rows.map(({ id }) => id)).size).toBe(
+      KANBAN_BOARD_ITEM_COUNT,
+    );
     expect([...statusCounts.values()]).toEqual(Array(10).fill(5_000));
-    expect(teamCounts).toEqual(new Map([['Product', 25_000], ['Platform', 25_000]]));
+    expect(teamCounts).toEqual(
+      new Map([
+        ['Product', 25_000],
+        ['Platform', 25_000],
+      ]),
+    );
   });
 
   it('registers 10 workflow columns against the source-backed status field', () => {

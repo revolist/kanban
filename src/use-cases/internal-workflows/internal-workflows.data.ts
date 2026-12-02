@@ -3,15 +3,51 @@ import type { KanbanUseCaseScenario } from '../kanban-use-case-model';
 
 const columns: ColumnRegular[] = [
   { prop: 'id', name: 'Request', size: 108, sortable: true, filter: true },
-  { prop: 'title', name: 'Work needed', size: 270, sortable: true, filter: true },
-  { prop: 'requester', name: 'Requester', size: 142, sortable: true, filter: true },
+  {
+    prop: 'title',
+    name: 'Work needed',
+    size: 270,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'requester',
+    name: 'Requester',
+    size: 142,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'owner', name: 'Owner', size: 142, sortable: true, filter: true },
-  { prop: 'department', name: 'Department', size: 126, sortable: true, filter: true },
+  {
+    prop: 'department',
+    name: 'Department',
+    size: 126,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'status', name: 'Stage', size: 126, sortable: true, filter: true },
-  { prop: 'approval', name: 'Approval', size: 190, sortable: true, filter: true },
-  { prop: 'requestValue', name: 'Request context', size: 150, sortable: true, filter: true },
+  {
+    prop: 'approval',
+    name: 'Approval',
+    size: 190,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'requestValue',
+    name: 'Request context',
+    size: 150,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'dueDate', name: 'Due', size: 122, sortable: true },
-  { prop: 'handoff', name: 'Next handoff', size: 196, sortable: true, filter: true },
+  {
+    prop: 'handoff',
+    name: 'Next handoff',
+    size: 196,
+    sortable: true,
+    filter: true,
+  },
 ];
 
 export const INTERNAL_WORKFLOWS_SCENARIO = {
@@ -21,13 +57,19 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
   showDropTargets: true,
   allowColumnMove: false,
   colorScheme: 'light',
-  layout: { cardRowHeight: 252, swimlaneWidth: 176, collapsedSwimlaneWidth: 44 },
+  layout: {
+    cardRowHeight: 252,
+    swimlaneWidth: 176,
+    collapsedSwimlaneWidth: 44,
+  },
   eyebrow: 'Internal operations · This week',
   title: 'Make every internal request easy to own—and easier to finish',
-  description: 'Bring finance, compliance, procurement, hiring, and IT requests into one accountable flow, so requesters know who is helping and approvers know what needs a decision.',
+  description:
+    'Bring finance, compliance, procurement, hiring, and IT requests into one accountable flow, so requesters know who is helping and approvers know what needs a decision.',
   attention: {
     label: 'Approval queue needs a decision',
-    detail: 'Approval is at 5 of 4 requests; Business Operations carries 3 against its 2-request limit, and Harbor Facilities’ $186k payment must clear today to avoid a service hold.',
+    detail:
+      'Approval is at 5 of 4 requests; Business Operations carries 3 against its 2-request limit, and Harbor Facilities’ $186k payment must clear today to avoid a service hold.',
     tone: 'risk',
   },
   metrics: [
@@ -62,7 +104,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-201',
       title: 'Record cloud-credit accrual',
-      description: 'Capture unused platform credits before the month-end close.',
+      description:
+        'Capture unused platform credits before the month-end close.',
       status: 'intake',
       lane: 'business-operations',
       owner: 'Marcus Lee',
@@ -82,7 +125,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-202',
       title: 'Refresh supplier insurance certificate',
-      description: 'Collect current coverage before the facilities renewal is released.',
+      description:
+        'Collect current coverage before the facilities renewal is released.',
       status: 'intake',
       lane: 'business-operations',
       owner: 'Nadia Flores',
@@ -102,7 +146,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-203',
       title: 'Screen partner for export controls',
-      description: 'Review ownership and destination data for a new EU partnership.',
+      description:
+        'Review ownership and destination data for a new EU partnership.',
       status: 'assigned',
       lane: 'business-operations',
       owner: 'Owen Brooks',
@@ -122,7 +167,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-204',
       title: 'Release Harbor Facilities payment',
-      description: 'Approve the final invoice before the maintenance coverage cutoff.',
+      description:
+        'Approve the final invoice before the maintenance coverage cutoff.',
       status: 'approval',
       lane: 'business-operations',
       owner: 'Marcus Lee',
@@ -143,7 +189,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-205',
       title: 'Approve laptop fleet purchase order',
-      description: 'Release replacement devices before the September hiring cohort.',
+      description:
+        'Release replacement devices before the September hiring cohort.',
       status: 'approval',
       lane: 'business-operations',
       owner: 'Nadia Flores',
@@ -163,7 +210,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-206',
       title: 'Approve DPA retention exception',
-      description: 'Decide whether one regulated customer can retain audit data longer.',
+      description:
+        'Decide whether one regulated customer can retain audit data longer.',
       status: 'approval',
       lane: 'business-operations',
       owner: 'Owen Brooks',
@@ -183,7 +231,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-207',
       title: 'Onboard translation services vendor',
-      description: 'Create the supplier record and release the localization purchase order.',
+      description:
+        'Create the supplier record and release the localization purchase order.',
       status: 'fulfillment',
       lane: 'business-operations',
       owner: 'Nadia Flores',
@@ -203,7 +252,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-208',
       title: 'Reimburse customer workshop travel',
-      description: 'Paid the approved expenses and sent the receipt to the requester.',
+      description:
+        'Paid the approved expenses and sent the receipt to the requester.',
       status: 'complete',
       lane: 'business-operations',
       owner: 'Marcus Lee',
@@ -223,7 +273,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-301',
       title: 'Open senior data engineer headcount',
-      description: 'Confirm scope and budget before recruiting starts the search.',
+      description:
+        'Confirm scope and budget before recruiting starts the search.',
       status: 'intake',
       lane: 'people-technology',
       owner: 'Aisha Grant',
@@ -243,7 +294,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-302',
       title: 'Replace lost security key',
-      description: 'Revoke the missing key and issue a replacement before support duty.',
+      description:
+        'Revoke the missing key and issue a replacement before support duty.',
       status: 'assigned',
       lane: 'people-technology',
       owner: 'Devon King',
@@ -263,7 +315,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-303',
       title: 'Build Product Ops interview loop',
-      description: 'Set the panel, scorecard, and candidate experience before sourcing.',
+      description:
+        'Set the panel, scorecard, and candidate experience before sourcing.',
       status: 'assigned',
       lane: 'people-technology',
       owner: 'Aisha Grant',
@@ -283,7 +336,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-304',
       title: 'Approve analytics lead offer',
-      description: 'Confirm compensation so the recruiter can call the candidate today.',
+      description:
+        'Confirm compensation so the recruiter can call the candidate today.',
       status: 'approval',
       lane: 'people-technology',
       owner: 'Aisha Grant',
@@ -303,7 +357,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-305',
       title: 'Grant NetSuite admin access',
-      description: 'Validate separation of duties before adding the finance admin role.',
+      description:
+        'Validate separation of duties before adding the finance admin role.',
       status: 'approval',
       lane: 'people-technology',
       owner: 'Devon King',
@@ -323,7 +378,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-306',
       title: 'Prepare laptop for Monday starter',
-      description: 'Finish the device, account, and security baseline before day one.',
+      description:
+        'Finish the device, account, and security baseline before day one.',
       status: 'fulfillment',
       lane: 'people-technology',
       owner: 'Devon King',
@@ -343,7 +399,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-307',
       title: 'Complete candidate reference checks',
-      description: 'Collect two references before the offer committee closes the packet.',
+      description:
+        'Collect two references before the offer committee closes the packet.',
       status: 'fulfillment',
       lane: 'people-technology',
       owner: 'Aisha Grant',
@@ -363,7 +420,8 @@ export const INTERNAL_WORKFLOWS_SCENARIO = {
     {
       id: 'IW-308',
       title: 'Clean up dormant SSO groups',
-      description: 'Removed stale groups and attached evidence to the access review.',
+      description:
+        'Removed stale groups and attached evidence to the access review.',
       status: 'complete',
       lane: 'people-technology',
       owner: 'Devon King',

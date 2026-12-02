@@ -3,15 +3,45 @@ import type { KanbanUseCaseScenario } from '../kanban-use-case-model';
 
 const columns: ColumnRegular[] = [
   { prop: 'id', name: 'Case', size: 108, sortable: true, filter: true },
-  { prop: 'title', name: 'Customer issue', size: 280, sortable: true, filter: true },
+  {
+    prop: 'title',
+    name: 'Customer issue',
+    size: 280,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'account', name: 'Account', size: 156, sortable: true, filter: true },
-  { prop: 'owner', name: 'Case owner', size: 138, sortable: true, filter: true },
+  {
+    prop: 'owner',
+    name: 'Case owner',
+    size: 138,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'status', name: 'Stage', size: 150, sortable: true, filter: true },
-  { prop: 'lane', name: 'Support team', size: 138, sortable: true, filter: true },
-  { prop: 'severity', name: 'Severity', size: 92, sortable: true, filter: true },
+  {
+    prop: 'lane',
+    name: 'Support team',
+    size: 138,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'severity',
+    name: 'Severity',
+    size: 92,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'slaState', name: 'SLA', size: 116, sortable: true, filter: true },
   { prop: 'channel', name: 'Channel', size: 104, sortable: true, filter: true },
-  { prop: 'escalation', name: 'Escalation', size: 164, sortable: true, filter: true },
+  {
+    prop: 'escalation',
+    name: 'Escalation',
+    size: 164,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'dueDate', name: 'Next update', size: 136, sortable: true },
 ];
 
@@ -28,13 +58,19 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
   useSwimlanes: false,
   swimlaneLayout: 'top',
   colorScheme: 'dark',
-  layout: { cardRowHeight: 266, swimlaneWidth: 170, collapsedSwimlaneWidth: 44 },
+  layout: {
+    cardRowHeight: 266,
+    swimlaneWidth: 170,
+    collapsedSwimlaneWidth: 44,
+  },
   eyebrow: 'Support operations · Friday coverage',
   title: 'Every customer knows what happens next',
-  description: 'Bring urgent incidents, customer replies, specialist handoffs, and resolved cases into one service view so support leaders can protect SLAs without losing the human story behind each ticket.',
+  description:
+    'Bring urgent incidents, customer replies, specialist handoffs, and resolved cases into one service view so support leaders can protect SLAs without losing the human story behind each ticket.',
   attention: {
     label: 'Investigation capacity needs action',
-    detail: 'Investigating is at 5 of 4 cases; Enterprise carries 3 against its 2-case limit while RetailCloud has 42 minutes left on its P1 resolution SLA.',
+    detail:
+      'Investigating is at 5 of 4 cases; Enterprise carries 3 against its 2-case limit while RetailCloud has 42 minutes left on its P1 resolution SLA.',
     tone: 'risk',
   },
   metrics: [
@@ -46,7 +82,12 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     { prop: 'new', name: 'New', size: 334 },
     { prop: 'triage', name: 'Triage', size: 334, wipLimit: 3 },
     { prop: 'investigating', name: 'Investigating', size: 334, wipLimit: 4 },
-    { prop: 'waiting-on-customer', name: 'Customer reply', size: 334, wipLimit: 4 },
+    {
+      prop: 'waiting-on-customer',
+      name: 'Customer reply',
+      size: 334,
+      wipLimit: 4,
+    },
     { prop: 'resolved', name: 'Resolved', size: 334 },
   ],
   swimlanes: [
@@ -69,7 +110,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8434',
       title: 'Confirm EU data residency coverage',
-      description: 'Clarify which analytics events remain inside the Frankfurt region.',
+      description:
+        'Clarify which analytics events remain inside the Frankfurt region.',
       status: 'new',
       lane: 'enterprise',
       owner: 'Mina Park',
@@ -91,7 +133,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8422',
       title: 'Mobile webhooks arriving out of order',
-      description: 'Checkout updates appear after fulfillment events in the mobile feed.',
+      description:
+        'Checkout updates appear after fulfillment events in the mobile feed.',
       status: 'new',
       lane: 'enterprise',
       owner: 'Owen Brooks',
@@ -113,7 +156,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8425',
       title: 'Invoice total differs from usage export',
-      description: 'Reconcile two metered seats before the customer closes its month.',
+      description:
+        'Reconcile two metered seats before the customer closes its month.',
       status: 'triage',
       lane: 'enterprise',
       owner: 'Mina Park',
@@ -135,7 +179,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8421',
       title: 'Checkout callbacks failing in EU',
-      description: 'Payment confirmations are timing out for two production regions.',
+      description:
+        'Payment confirmations are timing out for two production regions.',
       status: 'investigating',
       lane: 'enterprise',
       owner: 'Nadia Flores',
@@ -158,7 +203,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8427',
       title: 'SSO loops after idle timeout',
-      description: 'Clinicians are sent back to the identity provider after re-authentication.',
+      description:
+        'Clinicians are sent back to the identity provider after re-authentication.',
       status: 'investigating',
       lane: 'enterprise',
       owner: 'Ibrahim Khan',
@@ -181,7 +227,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8430',
       title: 'Audit export stalls at 90 percent',
-      description: 'The quarterly evidence export stops when attachments are included.',
+      description:
+        'The quarterly evidence export stops when attachments are included.',
       status: 'investigating',
       lane: 'enterprise',
       owner: 'Owen Brooks',
@@ -203,7 +250,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8411',
       title: 'Validate outbound IP allowlist',
-      description: 'Confirm the customer firewall permits the new notification range.',
+      description:
+        'Confirm the customer firewall permits the new notification range.',
       status: 'waiting-on-customer',
       lane: 'enterprise',
       owner: 'Mina Park',
@@ -225,7 +273,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8398',
       title: 'Remove duplicate workspace provisioning',
-      description: 'Cleaned the duplicate tenant and confirmed every member retained access.',
+      description:
+        'Cleaned the duplicate tenant and confirmed every member retained access.',
       status: 'resolved',
       lane: 'enterprise',
       owner: 'Nadia Flores',
@@ -247,7 +296,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8429',
       title: 'Theme publish remains queued',
-      description: 'A storefront update has shown “publishing” since the morning deploy.',
+      description:
+        'A storefront update has shown “publishing” since the morning deploy.',
       status: 'new',
       lane: 'digital',
       owner: 'Sofia Reed',
@@ -269,7 +319,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8431',
       title: 'Password reset email not received',
-      description: 'Check suppression and delivery history before asking the user to retry.',
+      description:
+        'Check suppression and delivery history before asking the user to retry.',
       status: 'triage',
       lane: 'digital',
       owner: 'Caleb Young',
@@ -291,7 +342,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8432',
       title: 'SKU import rejects valid rows',
-      description: 'Compare the customer CSV locale with the current decimal parser.',
+      description:
+        'Compare the customer CSV locale with the current decimal parser.',
       status: 'triage',
       lane: 'digital',
       owner: 'Jules Martin',
@@ -314,7 +366,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8420',
       title: 'Label purchase timing out',
-      description: 'Carrier quotes load, but the final purchase request exceeds ten seconds.',
+      description:
+        'Carrier quotes load, but the final purchase request exceeds ten seconds.',
       status: 'investigating',
       lane: 'digital',
       owner: 'Jules Martin',
@@ -336,7 +389,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8424',
       title: 'Card reader disconnects after sleep',
-      description: 'Reproduce the Bluetooth reconnect path on the latest tablet release.',
+      description:
+        'Reproduce the Bluetooth reconnect path on the latest tablet release.',
       status: 'investigating',
       lane: 'digital',
       owner: 'Sofia Reed',
@@ -358,7 +412,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8407',
       title: 'Collect Safari checkout trace',
-      description: 'Await the browser recording needed to isolate a one-customer redirect loop.',
+      description:
+        'Await the browser recording needed to isolate a one-customer redirect loop.',
       status: 'waiting-on-customer',
       lane: 'digital',
       owner: 'Caleb Young',
@@ -380,7 +435,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8415',
       title: 'Confirm tax discrepancy example',
-      description: 'Waiting for the order ID that shows the expected and charged tax.',
+      description:
+        'Waiting for the order ID that shows the expected and charged tax.',
       status: 'waiting-on-customer',
       lane: 'digital',
       owner: 'Jules Martin',
@@ -402,7 +458,8 @@ export const SUPPORT_OPERATIONS_SCENARIO = {
     {
       id: 'SO-8392',
       title: 'Restore catalog sync schedule',
-      description: 'Reconnected the catalog feed and verified two healthy scheduled runs.',
+      description:
+        'Reconnected the catalog feed and verified two healthy scheduled runs.',
       status: 'resolved',
       lane: 'digital',
       owner: 'Caleb Young',

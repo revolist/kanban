@@ -8,7 +8,8 @@ import './quality-manufacturing.scss';
   standalone: true,
   imports: [KanbanUseCaseDemoComponent],
   encapsulation: ViewEncapsulation.None,
-  template: '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
+  template:
+    '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
 })
 export class KanbanQualityManufacturingUseCaseComponent {
   readonly scenario = QUALITY_MANUFACTURING_SCENARIO;

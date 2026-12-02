@@ -47,12 +47,19 @@ export function createKanbanServerConfig(notify: (message: string) => void) {
     ],
     card: {
       titleField: 'title',
-      description: (card: ServerCard) => card.title
-        ? `${card.team} · #${card.id.slice(7).padStart(6, '0')}`
-        : undefined,
-      color: (card: ServerCard) => card.title ? {
-        todo: '#64748b', doing: '#6366f1', review: '#d97706', done: '#059669',
-      }[card.status] : undefined,
+      description: (card: ServerCard) =>
+        card.title
+          ? `${card.team} · #${card.id.slice(7).padStart(6, '0')}`
+          : undefined,
+      color: (card: ServerCard) =>
+        card.title
+          ? {
+              todo: '#64748b',
+              doing: '#6366f1',
+              review: '#d97706',
+              done: '#059669',
+            }[card.status]
+          : undefined,
     },
     cardRowHeight: 88,
     remote: {
@@ -65,9 +72,10 @@ export function createKanbanServerConfig(notify: (message: string) => void) {
         const end = Math.min(start + size, KANBAN_SERVER_CARD_COUNT);
         notify('Loading cards from server…');
         await new Promise((resolve) => setTimeout(resolve, 450));
-        const data = Array.from({ length: Math.max(0, end - start) }, (_, offset) => (
-          createServerCard(start + offset)
-        ));
+        const data = Array.from(
+          { length: Math.max(0, end - start) },
+          (_, offset) => createServerCard(start + offset),
+        );
         notify(
           `Loaded from server: ${formatNumber(end)} of ${formatNumber(KANBAN_SERVER_CARD_COUNT)} cards.`,
         );
@@ -97,13 +105,16 @@ function createServerCard(index: number): ServerCard {
   };
 }
 
-function createServerPlacement(index: number): Pick<ServerCard, 'status' | 'team' | 'order'> {
+function createServerPlacement(
+  index: number,
+): Pick<ServerCard, 'status' | 'team' | 'order'> {
   const cycle = Math.floor(index / SERVER_STATUS_CYCLE_SIZE);
   const placement = SERVER_PLACEMENT_CYCLE[index % SERVER_STATUS_CYCLE_SIZE];
   return {
     status: placement.status,
     team: placement.team,
-    order: (cycle * SERVER_STATUS_COUNTS[placement.status] + placement.rank) * 1_000,
+    order:
+      (cycle * SERVER_STATUS_COUNTS[placement.status] + placement.rank) * 1_000,
   };
 }
 
@@ -133,7 +144,9 @@ function resolveServerTeam(position: number): ServerCard['team'] {
 
 function resolveServerStatus(position: number): ServerCard['status'] {
   if (position < KANBAN_SERVER_PAGE_SIZE) {
-    return ['todo', 'doing', 'review', 'done'][position % 4] as ServerCard['status'];
+    return ['todo', 'doing', 'review', 'done'][
+      position % 4
+    ] as ServerCard['status'];
   }
   const slot = position % 20;
   if (slot < 7) return 'doing';

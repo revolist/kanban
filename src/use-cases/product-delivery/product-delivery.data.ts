@@ -2,16 +2,29 @@ import type { ColumnRegular } from '@revolist/revogrid';
 import type { KanbanSwimlaneTemplate } from '@revolist/kanban';
 import type { KanbanUseCaseScenario } from '../kanban-use-case-model';
 
-const productSwimlaneTemplate: KanbanSwimlaneTemplate = (h, context) => h('div', {
-  class: 'product-delivery-workstream',
-}, [
-  h('span', { class: 'product-delivery-workstream__mark', 'aria-hidden': 'true' }, ''),
-  h('span', { class: 'product-delivery-workstream__copy' }, [
-    h('small', {}, 'WORKSTREAM'),
-    h('strong', {}, context.swimlane.title),
-  ]),
-  h('span', { class: 'product-delivery-workstream__count' }, String(context.visibleCount)),
-]);
+const productSwimlaneTemplate: KanbanSwimlaneTemplate = (h, context) =>
+  h(
+    'div',
+    {
+      class: 'product-delivery-workstream',
+    },
+    [
+      h(
+        'span',
+        { class: 'product-delivery-workstream__mark', 'aria-hidden': 'true' },
+        '',
+      ),
+      h('span', { class: 'product-delivery-workstream__copy' }, [
+        h('small', {}, 'WORKSTREAM'),
+        h('strong', {}, context.swimlane.title),
+      ]),
+      h(
+        'span',
+        { class: 'product-delivery-workstream__count' },
+        String(context.visibleCount),
+      ),
+    ],
+  );
 
 const columns: ColumnRegular[] = [
   { prop: 'id', name: 'Work item', size: 112, sortable: true, filter: true },
@@ -37,13 +50,19 @@ export const PRODUCT_DELIVERY_SCENARIO = {
   useSwimlanes: true,
   swimlaneLayout: 'top',
   colorScheme: 'light',
-  layout: { cardRowHeight: 264, swimlaneWidth: 168, collapsedSwimlaneWidth: 44 },
+  layout: {
+    cardRowHeight: 264,
+    swimlaneWidth: 168,
+    collapsedSwimlaneWidth: 44,
+  },
   eyebrow: 'Product delivery · Release R26.9',
   title: 'From customer signal to a confident release',
-  description: 'Keep discovery, product design, delivery, and platform readiness in one view, so every handoff has an owner and customers get the release the team promised.',
+  description:
+    'Keep discovery, product design, delivery, and platform readiness in one view, so every handoff has an owner and customers get the release the team promised.',
   attention: {
     label: 'Build capacity needs a decision',
-    detail: 'Build is at 5 of 4 items; Platform carries 3 against its 2-card limit while the event replay fix protects checkout reliability.',
+    detail:
+      'Build is at 5 of 4 items; Platform carries 3 against its 2-card limit while the event replay fix protects checkout reliability.',
     tone: 'risk',
   },
   metrics: [
@@ -59,8 +78,19 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     { prop: 'released', name: 'Released', size: 334 },
   ],
   swimlanes: [
-    { id: 'product', title: 'Product experience', collapsible: true, swimlaneTemplate: productSwimlaneTemplate },
-    { id: 'platform', title: 'Platform foundations', collapsible: true, wipLimits: { build: 2 }, swimlaneTemplate: productSwimlaneTemplate },
+    {
+      id: 'product',
+      title: 'Product experience',
+      collapsible: true,
+      swimlaneTemplate: productSwimlaneTemplate,
+    },
+    {
+      id: 'platform',
+      title: 'Platform foundations',
+      collapsible: true,
+      wipLimits: { build: 2 },
+      swimlaneTemplate: productSwimlaneTemplate,
+    },
   ],
   wipBehavior: 'warn',
   columns,
@@ -68,7 +98,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-241',
       title: 'Validate saved-cart recovery signal',
-      description: 'Interview returning shoppers and size the failed-session drop-off.',
+      description:
+        'Interview returning shoppers and size the failed-session drop-off.',
       status: 'discovery',
       lane: 'product',
       owner: 'Maya Chen',
@@ -86,7 +117,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-246',
       title: 'Map trust copy for payment retry',
-      description: 'Turn decline reasons into clear, localized recovery guidance.',
+      description:
+        'Turn decline reasons into clear, localized recovery guidance.',
       status: 'design',
       lane: 'product',
       owner: 'Iris Bell',
@@ -104,7 +136,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-249',
       title: 'Prototype delivery promise selector',
-      description: 'Test the fastest-versus-greenest choice with real delivery dates.',
+      description:
+        'Test the fastest-versus-greenest choice with real delivery dates.',
       status: 'design',
       lane: 'product',
       owner: 'Iris Bell',
@@ -122,7 +155,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-252',
       title: 'Ship resumable checkout sessions',
-      description: 'Restore cart, address, and payment intent after an interrupted visit.',
+      description:
+        'Restore cart, address, and payment intent after an interrupted visit.',
       status: 'build',
       lane: 'product',
       owner: 'Jon Diaz',
@@ -141,7 +175,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-255',
       title: 'Add order ETA confidence state',
-      description: 'Explain when a delivery date is confirmed, estimated, or changing.',
+      description:
+        'Explain when a delivery date is confirmed, estimated, or changing.',
       status: 'build',
       lane: 'product',
       owner: 'Ari Singh',
@@ -159,7 +194,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-258',
       title: 'Accessibility pass on recovery flow',
-      description: 'Verify focus order, errors, and screen-reader recovery announcements.',
+      description:
+        'Verify focus order, errors, and screen-reader recovery announcements.',
       status: 'review',
       lane: 'product',
       owner: 'Nora Reed',
@@ -177,7 +213,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-260',
       title: 'Verify analytics acceptance criteria',
-      description: 'Confirm recovery, retry, and promise events answer launch questions.',
+      description:
+        'Confirm recovery, retry, and promise events answer launch questions.',
       status: 'review',
       lane: 'product',
       owner: 'Theo Brooks',
@@ -195,7 +232,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PD-229',
       title: 'Roll out address autocomplete v2',
-      description: 'Released to all markets after conversion and support checks passed.',
+      description:
+        'Released to all markets after conversion and support checks passed.',
       status: 'released',
       lane: 'product',
       owner: 'Jon Diaz',
@@ -213,7 +251,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-114',
       title: 'Size catalog read-model migration',
-      description: 'Map schema and rollout options before peak-season inventory growth.',
+      description:
+        'Map schema and rollout options before peak-season inventory growth.',
       status: 'discovery',
       lane: 'platform',
       owner: 'Leon Wu',
@@ -231,7 +270,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-116',
       title: 'Define checkout idempotency contract',
-      description: 'Align web, mobile, and payment retries on one safe request contract.',
+      description:
+        'Align web, mobile, and payment retries on one safe request contract.',
       status: 'design',
       lane: 'platform',
       owner: 'Elena Park',
@@ -249,7 +289,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-118',
       title: 'Stabilize event replay pipeline',
-      description: 'Stop duplicate checkout events before the recovery launch expands.',
+      description:
+        'Stop duplicate checkout events before the recovery launch expands.',
       status: 'build',
       lane: 'platform',
       owner: 'Priya Nair',
@@ -268,7 +309,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-121',
       title: 'Add release cohort kill switch',
-      description: 'Let on-call stop one checkout cohort without a full rollback.',
+      description:
+        'Let on-call stop one checkout cohort without a full rollback.',
       status: 'build',
       lane: 'platform',
       owner: 'Leon Wu',
@@ -286,7 +328,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-124',
       title: 'Backfill order promise telemetry',
-      description: 'Rebuild missing confidence signals for launch comparison cohorts.',
+      description:
+        'Rebuild missing confidence signals for launch comparison cohorts.',
       status: 'build',
       lane: 'platform',
       owner: 'Theo Brooks',
@@ -304,7 +347,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-126',
       title: 'Load-test session restore API',
-      description: 'Prove restore latency under launch traffic and retry bursts.',
+      description:
+        'Prove restore latency under launch traffic and retry bursts.',
       status: 'review',
       lane: 'platform',
       owner: 'Priya Nair',
@@ -323,7 +367,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-128',
       title: 'Security review token handoff',
-      description: 'Close replay and expiry findings for browser-to-payment handoff.',
+      description:
+        'Close replay and expiry findings for browser-to-payment handoff.',
       status: 'review',
       lane: 'platform',
       owner: 'Elena Park',
@@ -341,7 +386,8 @@ export const PRODUCT_DELIVERY_SCENARIO = {
     {
       id: 'PLAT-108',
       title: 'Publish checkout SLO dashboard',
-      description: 'Released shared service health and customer-impact indicators.',
+      description:
+        'Released shared service health and customer-impact indicators.',
       status: 'released',
       lane: 'platform',
       owner: 'Priya Nair',

@@ -19,27 +19,40 @@ export default function KanbanServerLoading({ rows }: { rows?: ServerCard[] }) {
   const plugins = useMemo(() => [KanbanPlugin], []);
   const columnTypes = useMemo(() => ({}), []);
   const additionalData = useMemo(() => ({}), []);
-  const kanban = useMemo(() => createKanbanServerConfig((message) => {
-    if (notification.current) notification.current.textContent = message;
-  }), []);
+  const kanban = useMemo(
+    () =>
+      createKanbanServerConfig((message) => {
+        if (notification.current) notification.current.textContent = message;
+      }),
+    [],
+  );
 
   useEffect(() => observeCurrentTheme(setIsDark), []);
 
-  return <section className={`kanban-server-loading${isDark ? ' kanban-server-loading--dark' : ''}`}>
-    <p ref={notification} className={SERVER_NOTICE_CLASS} role="status" aria-live="polite">
-      Waiting for server…
-    </p>
-    <RevoGrid
-      className="kanban-server-loading__grid"
-      hideAttribution
-      resize
-      source={source}
-      columns={columns}
-      plugins={plugins}
-      columnTypes={columnTypes}
-      additionalData={additionalData}
-      kanban={kanban}
-      theme={isDark ? 'darkCompact' : 'compact'}
-    />
-  </section>;
+  return (
+    <section
+      className={`kanban-server-loading${isDark ? ' kanban-server-loading--dark' : ''}`}
+    >
+      <p
+        ref={notification}
+        className={SERVER_NOTICE_CLASS}
+        role="status"
+        aria-live="polite"
+      >
+        Waiting for server…
+      </p>
+      <RevoGrid
+        className="kanban-server-loading__grid"
+        hideAttribution
+        resize
+        source={source}
+        columns={columns}
+        plugins={plugins}
+        columnTypes={columnTypes}
+        additionalData={additionalData}
+        kanban={kanban}
+        theme={isDark ? 'darkCompact' : 'compact'}
+      />
+    </section>
+  );
 }

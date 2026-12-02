@@ -13,7 +13,9 @@ const repoPath = (...parts: string[]) => resolve(process.cwd(), ...parts);
 describe('Kanban example registry', () => {
   it('keeps the classic showcase as the default for missing and unknown example ids', () => {
     expect(resolveKanbanExample('').id).toBe(DEFAULT_KANBAN_EXAMPLE_ID);
-    expect(resolveKanbanExample('?example=unknown').id).toBe(DEFAULT_KANBAN_EXAMPLE_ID);
+    expect(resolveKanbanExample('?example=unknown').id).toBe(
+      DEFAULT_KANBAN_EXAMPLE_ID,
+    );
   });
 
   it('keeps every classic framework loader registered', () => {
@@ -94,7 +96,9 @@ describe('Kanban example registry', () => {
       expect(registry).not.toContain(`./examples/${id}/${id}`);
     }
 
-    expect(existsSync(repoPath('src', 'use-cases', 'kanban-use-case-demo.ts'))).toBe(true);
+    expect(
+      existsSync(repoPath('src', 'use-cases', 'kanban-use-case-demo.ts')),
+    ).toBe(true);
     expect(existsSync(repoPath('src', 'kanban-use-case-demo.ts'))).toBe(false);
   });
 });

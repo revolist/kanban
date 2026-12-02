@@ -9,7 +9,11 @@ import { assemblePages } from '../../scripts/build-pages.mjs';
 const temporaryRoots: string[] = [];
 
 afterEach(async () => {
-  await Promise.all(temporaryRoots.splice(0).map((path) => rm(path, { recursive: true, force: true })));
+  await Promise.all(
+    temporaryRoots
+      .splice(0)
+      .map((path) => rm(path, { recursive: true, force: true })),
+  );
 });
 
 describe('GitHub Pages artifact routing', () => {
@@ -21,7 +25,10 @@ describe('GitHub Pages artifact routing', () => {
     const output = join(root, 'pages-dist');
     await mkdir(join(source, 'assets'), { recursive: true });
     await writeFile(join(source, 'index.html'), '<main>Kanban app</main>');
-    await writeFile(join(source, 'assets', 'app.js'), 'window.__KANBAN_APP__ = true;');
+    await writeFile(
+      join(source, 'assets', 'app.js'),
+      'window.__KANBAN_APP__ = true;',
+    );
 
     await assemblePages({
       root,
@@ -33,11 +40,20 @@ describe('GitHub Pages artifact routing', () => {
       },
     });
 
-    await expect(readFile(join(output, 'index.html'), 'utf8')).resolves.toContain('Kanban app');
-    await expect(readFile(join(output, 'assets', 'app.js'), 'utf8')).resolves.toContain('__KANBAN_APP__');
-    await expect(readFile(join(output, 'CNAME'), 'utf8')).resolves.toBe('kanban.rv-grid.com\n');
+    await expect(
+      readFile(join(output, 'index.html'), 'utf8'),
+    ).resolves.toContain('Kanban app');
+    await expect(
+      readFile(join(output, 'assets', 'app.js'), 'utf8'),
+    ).resolves.toContain('__KANBAN_APP__');
+    await expect(readFile(join(output, 'CNAME'), 'utf8')).resolves.toBe(
+      'kanban.rv-grid.com\n',
+    );
 
-    const legacyRedirect = await readFile(join(output, 'demo', 'index.html'), 'utf8');
+    const legacyRedirect = await readFile(
+      join(output, 'demo', 'index.html'),
+      'utf8',
+    );
     expect(legacyRedirect).toContain("new URL('../', window.location.href)");
     expect(legacyRedirect).toContain('target.search = window.location.search');
     expect(legacyRedirect).toContain('target.hash = window.location.hash');

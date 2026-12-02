@@ -1,13 +1,25 @@
 import './kanban-use-case-demo.scss';
 import { defineCustomElements } from '@revolist/revogrid/loader';
-import type { KanbanUseCaseMetric, KanbanUseCaseScenario } from './kanban-use-case-model';
-import { createKanbanUseCaseConfig, kanbanUseCaseShellClass, resolveKanbanUseCaseDark } from './kanban-use-case-model';
+import type {
+  KanbanUseCaseMetric,
+  KanbanUseCaseScenario,
+} from './kanban-use-case-model';
+import {
+  createKanbanUseCaseConfig,
+  kanbanUseCaseShellClass,
+  resolveKanbanUseCaseDark,
+} from './kanban-use-case-model';
 import { createKanbanUseCasePlugins } from './kanban-use-case-plugins';
 import { currentTheme, observeCurrentTheme } from '../theme';
 
 defineCustomElements();
 
-function appendTextElement(parent: HTMLElement, tag: string, className: string, value: string): HTMLElement {
+function appendTextElement(
+  parent: HTMLElement,
+  tag: string,
+  className: string,
+  value: string,
+): HTMLElement {
   const element = document.createElement(tag);
   element.className = className;
   element.textContent = value;
@@ -18,8 +30,18 @@ function appendTextElement(parent: HTMLElement, tag: string, className: string, 
 function appendMetric(parent: HTMLElement, metric: KanbanUseCaseMetric): void {
   const card = document.createElement('div');
   card.className = `kanban-use-case-metric kanban-use-case-metric--${metric.tone ?? 'neutral'}`;
-  appendTextElement(card, 'strong', 'kanban-use-case-metric__value', metric.value);
-  appendTextElement(card, 'span', 'kanban-use-case-metric__label', metric.label);
+  appendTextElement(
+    card,
+    'strong',
+    'kanban-use-case-metric__value',
+    metric.value,
+  );
+  appendTextElement(
+    card,
+    'span',
+    'kanban-use-case-metric__label',
+    metric.label,
+  );
   parent.appendChild(card);
 }
 
@@ -33,8 +55,18 @@ function createHeader(scenario: KanbanUseCaseScenario): HTMLElement {
   const metrics = document.createElement('div');
   metrics.className = 'kanban-use-case-metrics';
 
-  appendTextElement(identity, 'span', 'kanban-use-case-eyebrow', scenario.eyebrow);
-  appendTextElement(identity, 'strong', 'kanban-use-case-title', scenario.title);
+  appendTextElement(
+    identity,
+    'span',
+    'kanban-use-case-eyebrow',
+    scenario.eyebrow,
+  );
+  appendTextElement(
+    identity,
+    'strong',
+    'kanban-use-case-title',
+    scenario.title,
+  );
 
   const status = document.createElement('div');
   status.className = `kanban-use-case-status kanban-use-case-status--${scenario.attention.tone}`;
@@ -53,7 +85,10 @@ function createHeader(scenario: KanbanUseCaseScenario): HTMLElement {
   return header;
 }
 
-export function mountKanbanUseCase(parentSelector: string, scenario: KanbanUseCaseScenario): (() => void) | undefined {
+export function mountKanbanUseCase(
+  parentSelector: string,
+  scenario: KanbanUseCaseScenario,
+): (() => void) | undefined {
   const parent = document.querySelector(parentSelector);
   if (!parent) return;
 

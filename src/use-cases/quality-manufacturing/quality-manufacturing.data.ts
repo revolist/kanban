@@ -3,16 +3,64 @@ import type { KanbanUseCaseScenario } from '../kanban-use-case-model';
 
 const columns: ColumnRegular[] = [
   { prop: 'id', name: 'Quality case', size: 116, sortable: true, filter: true },
-  { prop: 'title', name: 'Defect or improvement', size: 280, sortable: true, filter: true },
-  { prop: 'workOrder', name: 'Work order', size: 116, sortable: true, filter: true },
+  {
+    prop: 'title',
+    name: 'Defect or improvement',
+    size: 280,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'workOrder',
+    name: 'Work order',
+    size: 116,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'owner', name: 'Owner', size: 136, sortable: true, filter: true },
-  { prop: 'status', name: 'Quality stage', size: 164, sortable: true, filter: true },
-  { prop: 'lane', name: 'Production line', size: 132, sortable: true, filter: true },
-  { prop: 'severity', name: 'Severity', size: 98, sortable: true, filter: true },
-  { prop: 'machine', name: 'Machine / station', size: 156, sortable: true, filter: true },
-  { prop: 'material', name: 'Material', size: 164, sortable: true, filter: true },
+  {
+    prop: 'status',
+    name: 'Quality stage',
+    size: 164,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'lane',
+    name: 'Production line',
+    size: 132,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'severity',
+    name: 'Severity',
+    size: 98,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'machine',
+    name: 'Machine / station',
+    size: 156,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'material',
+    name: 'Material',
+    size: 164,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'lot', name: 'Lot', size: 142, sortable: true, filter: true },
-  { prop: 'inspection', name: 'Inspection', size: 148, sortable: true, filter: true },
+  {
+    prop: 'inspection',
+    name: 'Inspection',
+    size: 148,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'dueDate', name: 'Next review', size: 136, sortable: true },
 ];
 
@@ -29,13 +77,19 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
   useSwimlanes: true,
   swimlaneLayout: 'column',
   colorScheme: 'dark',
-  layout: { cardRowHeight: 265, swimlaneWidth: 246, collapsedSwimlaneWidth: 56 },
+  layout: {
+    cardRowHeight: 265,
+    swimlaneWidth: 246,
+    collapsedSwimlaneWidth: 56,
+  },
   eyebrow: 'Plant quality · Morning review',
   title: 'Protect the customer without stopping the whole plant',
-  description: 'Connect defects to the exact work order, machine, material lot, inspection, and next owner so operators can contain risk quickly and quality teams can prove the fix really worked.',
+  description:
+    'Connect defects to the exact work order, machine, material lot, inspection, and next owner so operators can contain risk quickly and quality teams can prove the fix really worked.',
   attention: {
     label: 'Material hold needs a decision',
-    detail: 'Containment is at 4 of 3 cases; Power Modules carries 3 against its 2-case limit while capacitor lot CAP-260805-17 puts 1,240 units on hold.',
+    detail:
+      'Containment is at 4 of 3 cases; Power Modules carries 3 against its 2-case limit while capacitor lot CAP-260805-17 puts 1,240 units on hold.',
     tone: 'risk',
   },
   metrics: [
@@ -70,7 +124,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7312',
       title: 'Door seam gap above drawing limit',
-      description: 'Three first-off enclosures exceed the 1.2 mm flushness tolerance.',
+      description:
+        'Three first-off enclosures exceed the 1.2 mm flushness tolerance.',
       status: 'detected',
       lane: 'line-a',
       owner: 'Lena Ortiz',
@@ -94,7 +149,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7308',
       title: 'Powder coat peels at lower hinge',
-      description: 'Contain the affected rack while the team checks wash-stage chemistry.',
+      description:
+        'Contain the affected rack while the team checks wash-stage chemistry.',
       status: 'containment',
       lane: 'line-a',
       owner: 'Karim Haddad',
@@ -119,7 +175,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7299',
       title: 'Hinge fastener torque drifts high',
-      description: 'Confirm whether the rundown controller calibration caused thread damage.',
+      description:
+        'Confirm whether the rundown controller calibration caused thread damage.',
       status: 'capa',
       lane: 'line-a',
       owner: 'Marcus Lee',
@@ -143,7 +200,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7304',
       title: 'Traceability label lifts after wash',
-      description: 'Validate the new label stock and revise surface-prep instructions.',
+      description:
+        'Validate the new label stock and revise surface-prep instructions.',
       status: 'capa',
       lane: 'line-a',
       owner: 'Sonia Patel',
@@ -167,7 +225,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7287',
       title: 'Verify revised weld fixture locator',
-      description: 'Run thirty enclosures and confirm the locator keeps the frame square.',
+      description:
+        'Run thirty enclosures and confirm the locator keeps the frame square.',
       status: 'verification',
       lane: 'line-a',
       owner: 'Lena Ortiz',
@@ -191,7 +250,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7294',
       title: 'Confirm punch profile after die change',
-      description: 'Complete first-off and last-off checks before releasing the replacement die.',
+      description:
+        'Complete first-off and last-off checks before releasing the replacement die.',
       status: 'verification',
       lane: 'line-a',
       owner: 'Karim Haddad',
@@ -215,7 +275,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7260',
       title: 'Restore door seal compression',
-      description: 'Closed after three shifts held compression and leak-test results.',
+      description:
+        'Closed after three shifts held compression and leak-test results.',
       status: 'closed',
       lane: 'line-a',
       owner: 'Sonia Patel',
@@ -239,7 +300,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7272',
       title: 'Eliminate sharp edge at cable opening',
-      description: 'Closed after deburr brush replacement and layered process audit.',
+      description:
+        'Closed after deburr brush replacement and layered process audit.',
       status: 'closed',
       lane: 'line-a',
       owner: 'Marcus Lee',
@@ -263,7 +325,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7318',
       title: 'Connector pins bent at unload',
-      description: 'Inspect the transfer nest before the next power-module batch starts.',
+      description:
+        'Inspect the transfer nest before the next power-module batch starts.',
       status: 'detected',
       lane: 'line-b',
       owner: 'Diego Ramos',
@@ -287,7 +350,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7315',
       title: 'Incoming capacitors fail ESR limit',
-      description: 'Hold the exposed build and decide whether to sort or return the supplier lot.',
+      description:
+        'Hold the exposed build and decide whether to sort or return the supplier lot.',
       status: 'containment',
       lane: 'line-b',
       owner: 'Mei Tan',
@@ -312,7 +376,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7310',
       title: 'Potting voids visible in X-ray',
-      description: 'Quarantine the pour window and confirm mixer pressure and resin temperature.',
+      description:
+        'Quarantine the pour window and confirm mixer pressure and resin temperature.',
       status: 'containment',
       lane: 'line-b',
       owner: 'Avery Cole',
@@ -337,7 +402,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7317',
       title: 'Firmware checksum mismatch at EOL',
-      description: 'Stop release, preserve flash logs, and identify the affected image bundle.',
+      description:
+        'Stop release, preserve flash logs, and identify the affected image bundle.',
       status: 'containment',
       lane: 'line-b',
       owner: 'Diego Ramos',
@@ -362,7 +428,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7301',
       title: 'Prevent solder splash near busbar',
-      description: 'Trial the revised shield and update the selective-solder recipe.',
+      description:
+        'Trial the revised shield and update the selective-solder recipe.',
       status: 'capa',
       lane: 'line-b',
       owner: 'Noah Kim',
@@ -386,7 +453,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7289',
       title: 'Verify thermal-interface dispense fix',
-      description: 'Complete thermal cycling and compare hotspot spread with the approved sample.',
+      description:
+        'Complete thermal cycling and compare hotspot spread with the approved sample.',
       status: 'verification',
       lane: 'line-b',
       owner: 'Avery Cole',
@@ -410,7 +478,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7268',
       title: 'Correct polarity scan false rejects',
-      description: 'Closed after lighting adjustment and five clean production batches.',
+      description:
+        'Closed after lighting adjustment and five clean production batches.',
       status: 'closed',
       lane: 'line-b',
       owner: 'Diego Ramos',
@@ -434,7 +503,8 @@ export const QUALITY_MANUFACTURING_SCENARIO = {
     {
       id: 'QM-7276',
       title: 'Remove fan vibration at final test',
-      description: 'Closed after supplier hub runout limits and receiving checks were tightened.',
+      description:
+        'Closed after supplier hub runout limits and receiving checks were tightened.',
       status: 'closed',
       lane: 'line-b',
       owner: 'Mei Tan',

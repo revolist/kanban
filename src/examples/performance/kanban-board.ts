@@ -1,7 +1,13 @@
 import { defineCustomElements } from '@revolist/revogrid/loader';
 import { KanbanCardEditorDialogPlugin, KanbanPlugin } from '@revolist/kanban';
 import { currentTheme, observeCurrentTheme } from '../../theme';
-import { createKanbanBoardConfig, createKanbanBoardEditor, KANBAN_BOARD_COLUMNS, resolveKanbanBoardRows, type KanbanBoardCard } from './kanban-board-data';
+import {
+  createKanbanBoardConfig,
+  createKanbanBoardEditor,
+  KANBAN_BOARD_COLUMNS,
+  resolveKanbanBoardRows,
+  type KanbanBoardCard,
+} from './kanban-board-data';
 import './kanban-board.scss';
 
 defineCustomElements();
@@ -26,5 +32,9 @@ export function load(parentSelector: string, rows?: KanbanBoardCard[]) {
   const disconnectTheme = observeCurrentTheme((isDark) => {
     grid.theme = isDark ? 'darkCompact' : 'compact';
   });
-  return () => { disconnectTheme(); grid.remove(); wrapper.remove(); };
+  return () => {
+    disconnectTheme();
+    grid.remove();
+    wrapper.remove();
+  };
 }

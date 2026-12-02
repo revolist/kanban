@@ -22,7 +22,9 @@
   background: #09192d;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-status strong { color: #f5f9ff; }
+.kanban-use-case-shell--support-operations .kanban-use-case-status strong {
+  color: #f5f9ff;
+}
 
 .kanban-use-case-shell--support-operations .kanban-use-case-grid {
   --kanban-board-background: #030d1c;
@@ -61,29 +63,39 @@
   height: 20px;
   border-radius: 3px;
   color: #20c7f7;
-  box-shadow: 0 0 12px rgba(32, 199, 247, .34);
+  box-shadow: 0 0 12px rgba(32, 199, 247, 0.34);
 }
 
 .kanban-use-case-shell--support-operations .kanban-use-case-column-title {
   color: #f8fbff;
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: -.01em;
+  letter-spacing: -0.01em;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-column-heading:has(.kanban-use-case-column-dot--investigating) .kanban-use-case-column-dot {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-column-heading:has(
+    .kanban-use-case-column-dot--investigating
+  )
+  .kanban-use-case-column-dot {
   color: #ff3c47;
-  box-shadow: 0 0 14px rgba(255, 60, 71, .48);
+  box-shadow: 0 0 14px rgba(255, 60, 71, 0.48);
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-column-heading:has(.kanban-use-case-column-dot--waiting-on-customer) .kanban-use-case-column-dot {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-column-heading:has(
+    .kanban-use-case-column-dot--waiting-on-customer
+  )
+  .kanban-use-case-column-dot {
   color: #f59e0b;
-  box-shadow: 0 0 12px rgba(245, 158, 11, .32);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.32);
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-column-heading:has(.kanban-use-case-column-dot--resolved) .kanban-use-case-column-dot {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-column-heading:has(.kanban-use-case-column-dot--resolved)
+  .kanban-use-case-column-dot {
   color: #10c878;
-  box-shadow: 0 0 12px rgba(16, 200, 120, .34);
+  box-shadow: 0 0 12px rgba(16, 200, 120, 0.34);
 }
 
 .kanban-use-case-shell--support-operations .kanban-use-case-lane-heading {
@@ -93,7 +105,7 @@
 .kanban-use-case-shell--support-operations .kanban-use-case-lane-kicker {
   color: #5ebdf1;
   font-size: 9px;
-  letter-spacing: .11em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
@@ -110,24 +122,30 @@
   border-radius: 7px !important;
   color: #0a1830;
   background: #fff !important;
-  box-shadow: 0 5px 14px rgba(0, 6, 17, .32);
+  box-shadow: 0 5px 14px rgba(0, 6, 17, 0.32);
 }
 
-.kanban-use-case-shell--support-operations .kanban-card:has(.kanban-use-case-card-content--stage-investigating) {
+.kanban-use-case-shell--support-operations
+  .kanban-card:has(.kanban-use-case-card-content--stage-investigating) {
   border-color: #ff4a53;
   border-left-width: 6px;
-  box-shadow: 0 0 0 1px rgba(255, 63, 73, .28), 0 5px 18px rgba(0, 6, 17, .38);
+  box-shadow:
+    0 0 0 1px rgba(255, 63, 73, 0.28),
+    0 5px 18px rgba(0, 6, 17, 0.38);
 }
 
-.kanban-use-case-shell--support-operations .kanban-card:has(.kanban-use-case-card-content--stage-waiting-on-customer) {
+.kanban-use-case-shell--support-operations
+  .kanban-card:has(.kanban-use-case-card-content--stage-waiting-on-customer) {
   border-left-color: #f59e0b;
 }
 
-.kanban-use-case-shell--support-operations .kanban-card:has(.kanban-use-case-card-content--stage-resolved) {
+.kanban-use-case-shell--support-operations
+  .kanban-card:has(.kanban-use-case-card-content--stage-resolved) {
   border-left-color: #11bd72;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--support-ticket {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--support-ticket {
   grid-template-rows: 36px minmax(38px, auto) 34px 38px;
   align-content: start;
   gap: 9px;
@@ -150,13 +168,17 @@
   font-size: 11px;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-support-account strong {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-support-account
+  strong {
   color: #09162b;
   font-size: 11.5px;
   line-height: 15px;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-support-account small {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-support-account
+  small {
   color: #52637a;
   font-size: 9.5px;
   line-height: 13px;
@@ -172,7 +194,9 @@
   line-height: 14px;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--stage-investigating .kanban-use-case-support-severity {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--stage-investigating
+  .kanban-use-case-support-severity {
   border-color: #ffd3d5;
   color: #d61f2c;
   background: #fff0f0;
@@ -200,21 +224,36 @@
   font-weight: 500;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-support-clock--urgent { color: #d61f2c; }
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-support-clock--urgent {
+  color: #d61f2c;
+}
 
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--stage-waiting-on-customer .kanban-use-case-support-sla {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--stage-waiting-on-customer
+  .kanban-use-case-support-sla {
   border-color: #efdcb9;
   background: #fff9ed;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--stage-waiting-on-customer .kanban-use-case-support-clock { color: #a45b00; }
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--stage-waiting-on-customer
+  .kanban-use-case-support-clock {
+  color: #a45b00;
+}
 
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--stage-resolved .kanban-use-case-support-sla {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--stage-resolved
+  .kanban-use-case-support-sla {
   border-color: #cde9db;
   background: #effaf4;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--stage-resolved .kanban-use-case-support-clock { color: #087343; }
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--stage-resolved
+  .kanban-use-case-support-clock {
+  color: #087343;
+}
 
 .kanban-use-case-shell--support-operations .kanban-use-case-support-next {
   gap: 1px;
@@ -228,7 +267,9 @@
   line-height: 12px;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-support-next strong {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-support-next
+  strong {
   color: #0e1a30;
   font-size: 10px;
   line-height: 14px;
@@ -236,10 +277,13 @@
 }
 
 /* The owner footer is part of the incident handoff and must remain visible. */
-.kanban-use-case-shell--support-operations .kanban-use-case-support-footer { display: flex; }
+.kanban-use-case-shell--support-operations .kanban-use-case-support-footer {
+  display: flex;
+}
 
 @media (max-width: 900px) {
-  .kanban-use-case-shell--support-operations .kanban-use-case-card-content--support-ticket {
+  .kanban-use-case-shell--support-operations
+    .kanban-use-case-card-content--support-ticket {
     grid-template-rows: 34px minmax(36px, auto) 32px 36px;
     gap: 7px;
   }
@@ -255,32 +299,82 @@
   color: #f8fbff;
   font-size: 16px;
 }
-.kanban-use-case-shell--support-operations .kanban-use-case-column-dot { width: 5px; height: 27px; }
+.kanban-use-case-shell--support-operations .kanban-use-case-column-dot {
+  width: 5px;
+  height: 27px;
+}
 .kanban-use-case-shell--support-operations .kanban-column-header__count,
 .kanban-use-case-shell--support-operations .kanban-column-header__wip {
   min-height: 28px;
   padding-inline: 10px;
   font-size: 12px;
 }
-.kanban-use-case-shell--support-operations .kanban-swimlane-group-row--top { min-height: 60px; padding: 11px 18px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-lane-kicker { font-size: 10px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-lane-title { font-size: 17px; }
-.kanban-use-case-shell--support-operations .kanban-stack { padding: 8px 11px; }
-.kanban-use-case-shell--support-operations .kanban-card { padding: 15px 13px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--support-ticket {
+.kanban-use-case-shell--support-operations .kanban-swimlane-group-row--top {
+  min-height: 60px;
+  padding: 11px 18px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-lane-kicker {
+  font-size: 10px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-lane-title {
+  font-size: 17px;
+}
+.kanban-use-case-shell--support-operations .kanban-stack {
+  padding: 8px 11px;
+}
+.kanban-use-case-shell--support-operations .kanban-card {
+  padding: 15px 13px;
+}
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--support-ticket {
   grid-template-rows: 43px minmax(48px, auto) 42px 43px;
   gap: 10px;
 }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-identity { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-monogram { width: 38px; height: 38px; font-size: 14px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-account strong { font-size: 13px; line-height: 17px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-account small { font-size: 10.5px; line-height: 15px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-severity { padding: 4px 8px; font-size: 11.5px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-card-title { font-size: 15px; line-height: 20px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-sla { padding: 9px 10px; font-size: 10.5px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-clock { font-size: 14px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-next span { font-size: 10px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-support-next strong { font-size: 11.5px; line-height: 15px; }
+.kanban-use-case-shell--support-operations .kanban-use-case-support-identity {
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-support-monogram {
+  width: 38px;
+  height: 38px;
+  font-size: 14px;
+}
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-support-account
+  strong {
+  font-size: 13px;
+  line-height: 17px;
+}
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-support-account
+  small {
+  font-size: 10.5px;
+  line-height: 15px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-support-severity {
+  padding: 4px 8px;
+  font-size: 11.5px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-card-title {
+  font-size: 15px;
+  line-height: 20px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-support-sla {
+  padding: 9px 10px;
+  font-size: 10.5px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-support-clock {
+  font-size: 14px;
+}
+.kanban-use-case-shell--support-operations .kanban-use-case-support-next span {
+  font-size: 10px;
+}
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-support-next
+  strong {
+  font-size: 11.5px;
+  line-height: 15px;
+}
 
 /* Incident command reads top-down in the reference: team, stages, then tickets. */
 .kanban-use-case-shell--support-operations .kanban-use-case-grid {
@@ -299,7 +393,9 @@
   background: linear-gradient(135deg, #071a30 0%, #0a1e36 100%);
 }
 
-.kanban-use-case-shell--support-operations .kanban-column-header-cell::after { display: none; }
+.kanban-use-case-shell--support-operations .kanban-column-header-cell::after {
+  display: none;
+}
 
 .kanban-use-case-shell--support-operations .kanban-column-header {
   min-height: 74px;
@@ -312,11 +408,14 @@
   overflow: visible !important;
 }
 
-.kanban-use-case-shell--support-operations .kanban-board-cell:not(.kanban-board-cell--lane-header-row) .kanban-stack {
+.kanban-use-case-shell--support-operations
+  .kanban-board-cell:not(.kanban-board-cell--lane-header-row)
+  .kanban-stack {
   transform: none;
 }
 
-.kanban-use-case-shell--support-operations .kanban-board-cell:not(.kanban-board-cell--lane-header-row) {
+.kanban-use-case-shell--support-operations
+  .kanban-board-cell:not(.kanban-board-cell--lane-header-row) {
   translate: none;
   overflow: visible !important;
 }
@@ -325,7 +424,8 @@
   padding: 14px 13px;
 }
 
-.kanban-use-case-shell--support-operations .kanban-use-case-card-content--support-ticket {
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-card-content--support-ticket {
   grid-template-rows: 38px 40px 36px 32px 18px;
   gap: 7px;
 }
@@ -339,42 +439,72 @@
   align-items: center;
   justify-content: center;
 }
-.kanban-use-case-shell--support-operations .kanban-use-case-column-icon svg { width: 100%; height: 100%; fill: currentColor; }
-.kanban-use-case-shell--support-operations .kanban-column-header__toggle-icon { width: 12px; height: 12px; }
-.kanban-use-case-shell--support-operations .kanban-use-case-column-icon--investigating { color: #ff3c47; }
-.kanban-use-case-shell--support-operations .kanban-use-case-column-icon--waiting-on-customer { color: #f59e0b; }
-.kanban-use-case-shell--support-operations .kanban-use-case-column-icon--resolved { color: #10c878; }
-.kanban-use-case-shell--support-operations .kanban-column-header__title { min-width: 0; flex: 1 1 auto; }
+.kanban-use-case-shell--support-operations .kanban-use-case-column-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.kanban-use-case-shell--support-operations .kanban-column-header__toggle-icon {
+  width: 12px;
+  height: 12px;
+}
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-column-icon--investigating {
+  color: #ff3c47;
+}
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-column-icon--waiting-on-customer {
+  color: #f59e0b;
+}
+.kanban-use-case-shell--support-operations
+  .kanban-use-case-column-icon--resolved {
+  color: #10c878;
+}
+.kanban-use-case-shell--support-operations .kanban-column-header__title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
 
 /* Scenario-local typography never exceeds medium weight. */
-.kanban-use-case-shell--support-operations * { font-weight: 400 !important; }
-.kanban-use-case-shell--support-operations :is(
-  strong,
-  .kanban-use-case-column-title,
-  .kanban-column-header__title,
-  .kanban-column-header__count,
-  .kanban-column-header__wip,
-  .kanban-use-case-support-severity,
-  .kanban-use-case-support-clock,
-  .kanban-use-case-lane-title
-) { font-weight: 500 !important; }
+.kanban-use-case-shell--support-operations * {
+  font-weight: 400 !important;
+}
+.kanban-use-case-shell--support-operations
+  :is(
+    strong,
+    .kanban-use-case-column-title,
+    .kanban-column-header__title,
+    .kanban-column-header__count,
+    .kanban-column-header__wip,
+    .kanban-use-case-support-severity,
+    .kanban-use-case-support-clock,
+    .kanban-use-case-lane-title
+  ) {
+  font-weight: 500 !important;
+}
 
 .kanban-use-case-shell--support-operations .kanban-column-header--collapsed {
   gap: 0;
   padding: 0 !important;
   justify-content: center;
 }
-.kanban-use-case-shell--support-operations .kanban-column-header--collapsed > :not(.kanban-column-header__toggle) {
+.kanban-use-case-shell--support-operations
+  .kanban-column-header--collapsed
+  > :not(.kanban-column-header__toggle) {
   display: none !important;
 }
-.kanban-use-case-shell--support-operations .kanban-column-header--collapsed .kanban-column-header__toggle {
+.kanban-use-case-shell--support-operations
+  .kanban-column-header--collapsed
+  .kanban-column-header__toggle {
   display: grid !important;
   width: 36px;
   flex: 0 0 36px;
   margin: 0 !important;
   place-items: center;
 }
-.kanban-use-case-shell--support-operations .kanban-column-header--collapsed .kanban-column-header__toggle-icon {
+.kanban-use-case-shell--support-operations
+  .kanban-column-header--collapsed
+  .kanban-column-header__toggle-icon {
   width: 14px;
   height: 14px;
   transform: rotate(-90deg);

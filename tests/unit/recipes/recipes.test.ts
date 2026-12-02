@@ -6,7 +6,9 @@ import { moveCard } from '../../../recipes/card-movement';
 
 describe('Kanban recipes', () => {
   it('applies a focused in-progress WIP limit', () => {
-    const column = createWorkflowAndWipRecipe().columns.find((item) => item.prop === 'progress');
+    const column = createWorkflowAndWipRecipe().columns.find(
+      (item) => item.prop === 'progress',
+    );
     expect(column?.wipLimit).toBe(3);
   });
 

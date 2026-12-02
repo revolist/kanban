@@ -16,7 +16,9 @@ import { QUALITY_MANUFACTURING_SCENARIO } from '../../../src/use-cases/quality-m
 import { SALES_ONBOARDING_SCENARIO } from '../../../src/use-cases/sales-onboarding/sales-onboarding.data';
 import { SUPPORT_OPERATIONS_SCENARIO } from '../../../src/use-cases/support-operations/support-operations.data';
 
-function scenario(overrides: Partial<KanbanUseCaseScenario> = {}): KanbanUseCaseScenario {
+function scenario(
+  overrides: Partial<KanbanUseCaseScenario> = {},
+): KanbanUseCaseScenario {
   const cards = Array.from({ length: 12 }, (_, index) => ({
     id: `CARD-${index}`,
     title: `Card ${index}`,
@@ -25,7 +27,7 @@ function scenario(overrides: Partial<KanbanUseCaseScenario> = {}): KanbanUseCase
     lane: ['lane-a', 'lane-b'][index % 2]!,
     owner: 'Owner',
     assignees: ['Owner'],
-    priority: index === 0 ? 'High' as const : 'Medium' as const,
+    priority: index === 0 ? ('High' as const) : ('Medium' as const),
     label: 'Work',
     progress: 20,
     dueDate: 'Aug 12',
@@ -36,7 +38,11 @@ function scenario(overrides: Partial<KanbanUseCaseScenario> = {}): KanbanUseCase
     id: 'example',
     cardPresentation: 'delivery',
     useSwimlanes: true,
-    layout: { cardRowHeight: 210, swimlaneWidth: 168, collapsedSwimlaneWidth: 44 },
+    layout: {
+      cardRowHeight: 210,
+      swimlaneWidth: 168,
+      collapsedSwimlaneWidth: 44,
+    },
     eyebrow: 'Example workflow',
     title: 'Example board',
     description: 'A complete board.',
@@ -47,7 +53,9 @@ function scenario(overrides: Partial<KanbanUseCaseScenario> = {}): KanbanUseCase
       { label: 'Three', value: '3' },
     ],
     cards,
-    columns: Array.from({ length: 5 }, (_, index) => ({ prop: `field-${index}` })),
+    columns: Array.from({ length: 5 }, (_, index) => ({
+      prop: `field-${index}`,
+    })),
     workflowColumns: [
       { prop: 'queue', name: 'Queue' },
       { prop: 'active', name: 'Active' },
@@ -68,7 +76,9 @@ describe('Kanban use-case scenarios', () => {
       resolve(process.cwd(), 'src', 'use-cases', 'kanban-use-case-demo.scss'),
       'utf8',
     );
-    expect(styles).toMatch(/\.kanban-use-case-card-content--delivery \.kanban-use-case-priority\s*\{[^}]*flex:\s*0 0 auto;/s);
+    expect(styles).toMatch(
+      /\.kanban-use-case-card-content--delivery \.kanban-use-case-priority\s*\{[^}]*flex:\s*0 0 auto;/s,
+    );
   });
   it('gives every showcase a distinct card presentation and limits progress to delivery work', () => {
     const showcases = [
@@ -88,7 +98,9 @@ describe('Kanban use-case scenarios', () => {
       'quality-inspection',
       'internal-request',
     ]);
-    expect(new Set(showcases.map(({ cardPresentation }) => cardPresentation))).toHaveLength(6);
+    expect(
+      new Set(showcases.map(({ cardPresentation }) => cardPresentation)),
+    ).toHaveLength(6);
     expect(showcases.map(({ useSwimlanes }) => useSwimlanes)).toEqual([
       true,
       false,
@@ -105,21 +117,28 @@ describe('Kanban use-case scenarios', () => {
       'column',
       undefined,
     ]);
-    expect(showcases.filter(({ showDropTargets }) => showDropTargets).map(({ id }) => id)).toEqual([
-      'internal-workflows',
-    ]);
-    expect(createKanbanUseCaseConfig(PRODUCT_DELIVERY_SCENARIO).swimlaneColumn).toBe(false);
-    expect(createKanbanUseCaseConfig(SUPPORT_OPERATIONS_SCENARIO).swimlaneColumn).toBe(false);
-    expect(createKanbanUseCaseConfig(QUALITY_MANUFACTURING_SCENARIO).swimlaneColumn).not.toBe(false);
-    expect(createKanbanUseCaseConfig(SALES_ONBOARDING_SCENARIO).swimlaneColumn).toBe(false);
-    expect(showcases.map(({ cardPresentation }) => kanbanUseCaseUsesProgress(cardPresentation))).toEqual([
-      true,
-      false,
-      false,
-      false,
-      false,
-      false,
-    ]);
+    expect(
+      showcases
+        .filter(({ showDropTargets }) => showDropTargets)
+        .map(({ id }) => id),
+    ).toEqual(['internal-workflows']);
+    expect(
+      createKanbanUseCaseConfig(PRODUCT_DELIVERY_SCENARIO).swimlaneColumn,
+    ).toBe(false);
+    expect(
+      createKanbanUseCaseConfig(SUPPORT_OPERATIONS_SCENARIO).swimlaneColumn,
+    ).toBe(false);
+    expect(
+      createKanbanUseCaseConfig(QUALITY_MANUFACTURING_SCENARIO).swimlaneColumn,
+    ).not.toBe(false);
+    expect(
+      createKanbanUseCaseConfig(SALES_ONBOARDING_SCENARIO).swimlaneColumn,
+    ).toBe(false);
+    expect(
+      showcases.map(({ cardPresentation }) =>
+        kanbanUseCaseUsesProgress(cardPresentation),
+      ),
+    ).toEqual([true, false, false, false, false, false]);
 
     for (const current of showcases) {
       expect(current.layout.cardRowHeight).toBeGreaterThanOrEqual(190);
@@ -157,42 +176,64 @@ describe('Kanban use-case scenarios', () => {
       if (!node || typeof node !== 'object') return [];
       if (Array.isArray(node)) return node.flatMap(classes);
       const current = node as TestNode;
-      return [current.props?.class ?? '', ...classes(current.children)].filter(Boolean);
+      return [current.props?.class ?? '', ...classes(current.children)].filter(
+        Boolean,
+      );
     };
-    const h = (_tag: string, props?: TestNode['props'], children?: unknown): TestNode => ({ props, children });
+    const h = (
+      _tag: string,
+      props?: TestNode['props'],
+      children?: unknown,
+    ): TestNode => ({ props, children });
 
     for (const cardPresentation of presentations) {
       const current = scenario({ cardPresentation });
-      const renderer = createKanbanUseCaseConfig(current).customization?.cardContent;
-      const rendered = (renderer as unknown as (
-        hyperscript: typeof h,
-        context: { card: (typeof current.cards)[number] },
-      ) => TestNode)(h, { card: current.cards[0]! });
+      const renderer =
+        createKanbanUseCaseConfig(current).customization?.cardContent;
+      const rendered = (
+        renderer as unknown as (
+          hyperscript: typeof h,
+          context: { card: (typeof current.cards)[number] },
+        ) => TestNode
+      )(h, { card: current.cards[0]! });
       const renderedClasses = classes(rendered).join(' ');
 
-      expect(renderedClasses).toContain(`kanban-use-case-card-content--${cardPresentation}`);
+      expect(renderedClasses).toContain(
+        `kanban-use-case-card-content--${cardPresentation}`,
+      );
       expect(renderedClasses).not.toContain('kanban-use-case-progress');
     }
 
     const delivery = scenario({ cardPresentation: 'delivery' });
-    const renderer = createKanbanUseCaseConfig(delivery).customization?.cardContent;
+    const renderer =
+      createKanbanUseCaseConfig(delivery).customization?.cardContent;
     const buildCard = { ...delivery.cards[0]!, status: 'build' };
-    const rendered = (renderer as unknown as (
-      hyperscript: typeof h,
-      context: { card: typeof buildCard },
-    ) => TestNode)(h, { card: buildCard });
+    const rendered = (
+      renderer as unknown as (
+        hyperscript: typeof h,
+        context: { card: typeof buildCard },
+      ) => TestNode
+    )(h, { card: buildCard });
 
     expect(classes(rendered).join(' ')).toContain('kanban-use-case-progress');
     expect(kanbanUseCaseCardUsesProgress('delivery', 'discovery')).toBe(false);
     expect(kanbanUseCaseCardUsesProgress('delivery', 'build')).toBe(true);
-    expect(kanbanUseCaseCardUsesProgress('support-ticket', 'build')).toBe(false);
+    expect(kanbanUseCaseCardUsesProgress('support-ticket', 'build')).toBe(
+      false,
+    );
   });
 
   it('renders Font Awesome SVGs for internal request metadata instead of icon-font glyphs', () => {
     type TestNode = { props?: { class?: string }; children?: unknown };
-    const h = (_tag: string, props?: TestNode['props'], children?: unknown): TestNode => ({ props, children });
+    const h = (
+      _tag: string,
+      props?: TestNode['props'],
+      children?: unknown,
+    ): TestNode => ({ props, children });
     const internal = scenario({ cardPresentation: 'internal-request' });
-    const rendered = createKanbanUseCaseConfig(internal).customization?.cardContent?.(
+    const rendered = createKanbanUseCaseConfig(
+      internal,
+    ).customization?.cardContent?.(
       h as never,
       { card: { ...internal.cards[0]!, status: 'approval' } } as never,
     );
@@ -209,11 +250,18 @@ describe('Kanban use-case scenarios', () => {
 
   it('renders scenario-provided stage header icons', () => {
     type TestNode = { props?: { class?: string }; children?: unknown };
-    const h = (_tag: string, props?: TestNode['props'], children?: unknown): TestNode => ({ props, children });
+    const h = (
+      _tag: string,
+      props?: TestNode['props'],
+      children?: unknown,
+    ): TestNode => ({ props, children });
     const base = scenario();
     const workflowColumns = [...base.workflowColumns];
     workflowColumns[0] = { ...workflowColumns[0]!, collapsible: true };
-    const withHeaderIcons = scenario({ headerIcons: { queue: 'gem' }, workflowColumns });
+    const withHeaderIcons = scenario({
+      headerIcons: { queue: 'gem' },
+      workflowColumns,
+    });
     const config = createKanbanUseCaseConfig(withHeaderIcons);
     const column = config.columns?.[0];
     const rendered = column?.columnTemplate?.(
@@ -231,7 +279,9 @@ describe('Kanban use-case scenarios', () => {
 
     expect(JSON.stringify(rendered)).toContain('<svg');
     expect(JSON.stringify(rendered)).toContain('kanban-use-case-column-icon');
-    expect(JSON.stringify(rendered)).toContain('kanban-column-header__toggle-icon');
+    expect(JSON.stringify(rendered)).toContain(
+      'kanban-column-header__toggle-icon',
+    );
     expect(JSON.stringify(rendered)).not.toContain('"children":"Toggle"');
     expect(JSON.stringify(rendered)).not.toContain('ph-');
   });
@@ -241,14 +291,20 @@ describe('Kanban use-case scenarios', () => {
       props?: Record<string, unknown>;
       children?: unknown;
     };
-    const h = (_tag: string, props?: TestNode['props'], children?: unknown): TestNode => ({ props, children });
+    const h = (
+      _tag: string,
+      props?: TestNode['props'],
+      children?: unknown,
+    ): TestNode => ({ props, children });
     const base = scenario();
     const workflowColumns = [...base.workflowColumns];
     workflowColumns[0] = { ...workflowColumns[0]!, collapsible: true };
-    const config = createKanbanUseCaseConfig(scenario({
-      headerIcons: { queue: 'gem' },
-      workflowColumns,
-    }));
+    const config = createKanbanUseCaseConfig(
+      scenario({
+        headerIcons: { queue: 'gem' },
+        workflowColumns,
+      }),
+    );
     const column = config.columns?.[0];
     const rendered = column?.columnTemplate?.(
       h as never,
@@ -262,8 +318,10 @@ describe('Kanban use-case scenarios', () => {
         },
       } as never,
     ) as TestNode;
-    const toggle = (rendered.children as TestNode[]).find(
-      (child) => String(child?.props?.class ?? '').split(/\s+/).includes('kanban-column-header__toggle'),
+    const toggle = (rendered.children as TestNode[]).find((child) =>
+      String(child?.props?.class ?? '')
+        .split(/\s+/)
+        .includes('kanban-column-header__toggle'),
     );
 
     expect(rendered.props?.class).toContain('kanban-column-header--collapsed');
@@ -273,22 +331,40 @@ describe('Kanban use-case scenarios', () => {
 
   it('exposes semantic severity classes and revenue decision language to showcase styles', () => {
     type TestNode = { props?: { class?: string }; children?: unknown };
-    const h = (_tag: string, props?: TestNode['props'], children?: unknown): TestNode => ({ props, children });
+    const h = (
+      _tag: string,
+      props?: TestNode['props'],
+      children?: unknown,
+    ): TestNode => ({ props, children });
     const classes = (node: unknown): string[] => {
       if (!node || typeof node !== 'object') return [];
       if (Array.isArray(node)) return node.flatMap(classes);
       const current = node as TestNode;
-      return [current.props?.class ?? '', ...classes(current.children)].filter(Boolean);
+      return [current.props?.class ?? '', ...classes(current.children)].filter(
+        Boolean,
+      );
     };
     const quality = scenario({ cardPresentation: 'quality-inspection' });
     const qualityCard = { ...quality.cards[0]!, severity: 'Critical' };
-    const qualityRendered = createKanbanUseCaseConfig(quality).customization?.cardContent?.(h as never, { card: qualityCard } as never);
+    const qualityRendered = createKanbanUseCaseConfig(
+      quality,
+    ).customization?.cardContent?.(h as never, { card: qualityCard } as never);
 
-    expect(classes(qualityRendered).join(' ')).toContain('kanban-use-case-card-content--severity-critical');
+    expect(classes(qualityRendered).join(' ')).toContain(
+      'kanban-use-case-card-content--severity-critical',
+    );
 
     const revenue = scenario({ cardPresentation: 'revenue-opportunity' });
-    const revenueCard = { ...revenue.cards[0]!, status: 'qualified', account: 'Atlas Health', arr: '$320k', lane: 'Strategic' };
-    const revenueRendered = createKanbanUseCaseConfig(revenue).customization?.cardContent?.(h as never, { card: revenueCard } as never);
+    const revenueCard = {
+      ...revenue.cards[0]!,
+      status: 'qualified',
+      account: 'Atlas Health',
+      arr: '$320k',
+      lane: 'Strategic',
+    };
+    const revenueRendered = createKanbanUseCaseConfig(
+      revenue,
+    ).customization?.cardContent?.(h as never, { card: revenueCard } as never);
     expect(JSON.stringify(revenueRendered)).toContain('Next decision');
   });
 
@@ -308,11 +384,13 @@ describe('Kanban use-case scenarios', () => {
       order: cards[0]!.order,
     };
 
-    expect(validateKanbanUseCaseScenario({ ...base, cards })).toEqual(expect.arrayContaining([
-      'duplicate card id: CARD-0',
-      'card CARD-0 references missing workflow column missing',
-      'card CARD-0 references missing swimlane missing',
-      'card CARD-0 has invalid progress 140',
-    ]));
+    expect(validateKanbanUseCaseScenario({ ...base, cards })).toEqual(
+      expect.arrayContaining([
+        'duplicate card id: CARD-0',
+        'card CARD-0 references missing workflow column missing',
+        'card CARD-0 references missing swimlane missing',
+        'card CARD-0 has invalid progress 140',
+      ]),
+    );
   });
 });

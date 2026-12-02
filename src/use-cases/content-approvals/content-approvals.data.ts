@@ -4,10 +4,22 @@ import type { KanbanUseCaseScenario } from '../kanban-use-case-model';
 const columns: ColumnRegular[] = [
   { prop: 'id', name: 'Content ID', size: 104, sortable: true, filter: true },
   { prop: 'title', name: 'Content', size: 260, sortable: true, filter: true },
-  { prop: 'campaign', name: 'Campaign', size: 156, sortable: true, filter: true },
+  {
+    prop: 'campaign',
+    name: 'Campaign',
+    size: 156,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'channel', name: 'Channel', size: 118, sortable: true, filter: true },
   { prop: 'locale', name: 'Locale', size: 86, sortable: true, filter: true },
-  { prop: 'legalReviewer', name: 'Legal reviewer', size: 142, sortable: true, filter: true },
+  {
+    prop: 'legalReviewer',
+    name: 'Legal reviewer',
+    size: 142,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'publishDate', name: 'Publish date', size: 116, sortable: true },
   { prop: 'owner', name: 'Owner', size: 132, sortable: true, filter: true },
   { prop: 'status', name: 'Stage', size: 110, sortable: true, filter: true },
@@ -18,13 +30,19 @@ export const CONTENT_APPROVALS_SCENARIO = {
   cardPresentation: 'editorial-approval',
   useSwimlanes: false,
   colorScheme: 'light',
-  layout: { cardRowHeight: 286, swimlaneWidth: 172, collapsedSwimlaneWidth: 44 },
+  layout: {
+    cardRowHeight: 286,
+    swimlaneWidth: 172,
+    collapsedSwimlaneWidth: 44,
+  },
   eyebrow: 'Content operations · Fall 2026',
   title: 'Move every story from brief to publish with confidence',
-  description: 'Give writers, designers, reviewers, and channel owners one shared view of what customers will see, who needs to approve it, and which promise is at risk.',
+  description:
+    'Give writers, designers, reviewers, and channel owners one shared view of what customers will see, who needs to approve it, and which promise is at risk.',
   attention: {
     label: 'Approval queue above capacity',
-    detail: 'Four pieces are waiting on a three-slot approval limit; the French pricing page needs legal sign-off by Aug 27 to protect the Sep 2 launch.',
+    detail:
+      'Four pieces are waiting on a three-slot approval limit; the French pricing page needs legal sign-off by Aug 27 to protect the Sep 2 launch.',
     tone: 'risk',
   },
   metrics: [
@@ -40,7 +58,12 @@ export const CONTENT_APPROVALS_SCENARIO = {
     { prop: 'publish', name: 'Scheduled / live', size: 334 },
   ],
   swimlanes: [
-    { id: 'campaigns', title: 'Launch campaigns', collapsible: true, wipLimits: { approval: 1 } },
+    {
+      id: 'campaigns',
+      title: 'Launch campaigns',
+      collapsible: true,
+      wipLimits: { approval: 1 },
+    },
     { id: 'education', title: 'Customer education', collapsible: true },
   ],
   wipBehavior: 'warn',
@@ -49,7 +72,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-301',
       title: 'Localize the fall launch narrative',
-      description: 'Turn the core product story into a brief every regional team can use.',
+      description:
+        'Turn the core product story into a brief every regional team can use.',
       status: 'briefed',
       lane: 'campaigns',
       owner: 'Maya Chen',
@@ -71,7 +95,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-304',
       title: 'Cut the product reveal video',
-      description: 'Shape the two-minute launch story around customer outcomes, not features.',
+      description:
+        'Shape the two-minute launch story around customer outcomes, not features.',
       status: 'creating',
       lane: 'campaigns',
       owner: 'Sofia Marin',
@@ -93,7 +118,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-306',
       title: 'Build the launch email sequence',
-      description: 'Write announcement, proof, and activation emails as one coherent journey.',
+      description:
+        'Write announcement, proof, and activation emails as one coherent journey.',
       status: 'creating',
       lane: 'campaigns',
       owner: 'Ava Morgan',
@@ -115,7 +141,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-309',
       title: 'Review the partner comparison page',
-      description: 'Check every claim against current packaging and partner agreements.',
+      description:
+        'Check every claim against current packaging and partner agreements.',
       status: 'editorial',
       lane: 'campaigns',
       owner: 'Noah Grant',
@@ -137,7 +164,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-312',
       title: 'Approve the French pricing page',
-      description: 'Confirm translated offer terms, tax language, and promotional expiry.',
+      description:
+        'Confirm translated offer terms, tax language, and promotional expiry.',
       status: 'approval',
       lane: 'campaigns',
       owner: 'Camille Laurent',
@@ -160,7 +188,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-314',
       title: 'Clear the customer proof montage',
-      description: 'Verify usage rights, captions, and quote context for paid placements.',
+      description:
+        'Verify usage rights, captions, and quote context for paid placements.',
       status: 'approval',
       lane: 'campaigns',
       owner: 'Sofia Marin',
@@ -183,7 +212,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-317',
       title: 'Schedule the launch-day social thread',
-      description: 'Sequence product moments, customer proof, and support links for release day.',
+      description:
+        'Sequence product moments, customer proof, and support links for release day.',
       status: 'publish',
       lane: 'campaigns',
       owner: 'Lena Ortiz',
@@ -205,7 +235,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-290',
       title: 'Publish the early-access customer story',
-      description: 'Share how the beta team shortened handoffs without adding meetings.',
+      description:
+        'Share how the beta team shortened handoffs without adding meetings.',
       status: 'publish',
       lane: 'campaigns',
       owner: 'Noah Grant',
@@ -227,7 +258,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-321',
       title: 'Outline the returns policy explainer',
-      description: 'Answer the five questions customers ask most before starting a return.',
+      description:
+        'Answer the five questions customers ask most before starting a return.',
       status: 'briefed',
       lane: 'education',
       owner: 'Nora Reed',
@@ -249,7 +281,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-324',
       title: 'Refresh the data export guide',
-      description: 'Replace technical steps with a task-led walkthrough and clear examples.',
+      description:
+        'Replace technical steps with a task-led walkthrough and clear examples.',
       status: 'creating',
       lane: 'education',
       owner: 'Sam Patel',
@@ -271,7 +304,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-326',
       title: 'Record the admin onboarding walkthrough',
-      description: 'Show a new admin reaching first value in under seven minutes.',
+      description:
+        'Show a new admin reaching first value in under seven minutes.',
       status: 'creating',
       lane: 'education',
       owner: 'Sofia Marin',
@@ -293,7 +327,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-329',
       title: 'Edit the security FAQ update',
-      description: 'Make the new encryption and retention answers accurate and reassuring.',
+      description:
+        'Make the new encryption and retention answers accurate and reassuring.',
       status: 'editorial',
       lane: 'education',
       owner: 'Sam Patel',
@@ -315,7 +350,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-332',
       title: 'Approve cookie consent guidance',
-      description: 'Sign off regional wording for analytics choices and preference changes.',
+      description:
+        'Sign off regional wording for analytics choices and preference changes.',
       status: 'approval',
       lane: 'education',
       owner: 'Greta Vogel',
@@ -338,7 +374,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-334',
       title: 'Sign off the AI feature disclosure',
-      description: 'Confirm customers can understand when assistance is generated and why.',
+      description:
+        'Confirm customers can understand when assistance is generated and why.',
       status: 'approval',
       lane: 'education',
       owner: 'Ava Morgan',
@@ -360,7 +397,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-337',
       title: 'Schedule the renewal checklist email',
-      description: 'Send account owners a simple readiness list before renewal review.',
+      description:
+        'Send account owners a simple readiness list before renewal review.',
       status: 'publish',
       lane: 'education',
       owner: 'Ava Morgan',
@@ -382,7 +420,8 @@ export const CONTENT_APPROVALS_SCENARIO = {
     {
       id: 'CA-318',
       title: 'Publish the accessibility release notes',
-      description: 'Explain the latest keyboard, contrast, and screen-reader improvements.',
+      description:
+        'Explain the latest keyboard, contrast, and screen-reader improvements.',
       status: 'publish',
       lane: 'education',
       owner: 'Nora Reed',

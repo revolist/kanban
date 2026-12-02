@@ -1,5 +1,10 @@
 <template>
-  <section :class="['kanban-server-loading', { 'kanban-server-loading--dark': isDark }]">
+  <section
+    :class="[
+      'kanban-server-loading',
+      { 'kanban-server-loading--dark': isDark },
+    ]"
+  >
     <p :class="SERVER_NOTICE_CLASS" role="status" aria-live="polite">
       {{ notification }}
     </p>

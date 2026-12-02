@@ -18,7 +18,7 @@ const KANBAN_BOARD_WORKFLOW = [
   { prop: 'done', name: 'Done', color: '#10a778' },
 ] as const;
 
-type KanbanBoardStatus = typeof KANBAN_BOARD_WORKFLOW[number]['prop'];
+type KanbanBoardStatus = (typeof KANBAN_BOARD_WORKFLOW)[number]['prop'];
 
 export type KanbanBoardCard = DataType & {
   id: string;
@@ -39,14 +39,32 @@ export type KanbanBoardCard = DataType & {
 };
 
 const CARD_TEMPLATES = [
-  ['Customer interview synthesis', 'Turn research notes into opportunity themes.'],
-  ['Triage product feedback', 'Group incoming feedback and identify the next action.'],
-  ['Define activation metric', 'Agree on the first-value milestone and reporting.'],
+  [
+    'Customer interview synthesis',
+    'Turn research notes into opportunity themes.',
+  ],
+  [
+    'Triage product feedback',
+    'Group incoming feedback and identify the next action.',
+  ],
+  [
+    'Define activation metric',
+    'Agree on the first-value milestone and reporting.',
+  ],
   ['Responsive board shell', 'Polish column sizing and compact breakpoints.'],
-  ['Persist fractional ranks', 'Store stable card order after cross-column moves.'],
+  [
+    'Persist fractional ranks',
+    'Store stable card order after cross-column moves.',
+  ],
   ['Touch interaction QA', 'Validate pointer capture and edge auto-scroll.'],
-  ['Provider cleanup audit', 'Verify view teardown preserves host-owned plugins.'],
-  ['Resolve release blocker', 'Remove the final dependency blocking the release.'],
+  [
+    'Provider cleanup audit',
+    'Verify view teardown preserves host-owned plugins.',
+  ],
+  [
+    'Resolve release blocker',
+    'Remove the final dependency blocking the release.',
+  ],
   ['Prepare release notes', 'Document keyboard movement and WIP behavior.'],
   ['50k-card benchmark', 'Track bounded DOM and virtual-stack performance.'],
 ] as const;
@@ -58,13 +76,16 @@ const STORY_POINTS = [5, 3, 8, 2, 5, 8, 3, 5, 3, 5] as const;
 
 export const KANBAN_BOARD_ITEM_COUNT = 50_000;
 
-export function createKanbanBoardRows(count = KANBAN_BOARD_ITEM_COUNT): KanbanBoardCard[] {
+export function createKanbanBoardRows(
+  count = KANBAN_BOARD_ITEM_COUNT,
+): KanbanBoardCard[] {
   return Array.from({ length: count }, (_, index) => {
     const workflowIndex = index % KANBAN_BOARD_WORKFLOW.length;
     const cycle = Math.floor(index / KANBAN_BOARD_WORKFLOW.length);
     const workflow = KANBAN_BOARD_WORKFLOW[workflowIndex];
     const template = CARD_TEMPLATES[workflowIndex];
-    const team: KanbanBoardCard['team'] = cycle % 2 === 0 ? 'Product' : 'Platform';
+    const team: KanbanBoardCard['team'] =
+      cycle % 2 === 0 ? 'Product' : 'Platform';
     const owner = OWNERS[(index + cycle) % OWNERS.length];
     const priority = PRIORITIES[index % PRIORITIES.length];
     const sequence = cycle + 1;
@@ -86,10 +107,35 @@ export function createKanbanBoardRows(count = KANBAN_BOARD_ITEM_COUNT): KanbanBo
 
 export const KANBAN_BOARD_ROWS = createKanbanBoardRows();
 
-function createCard(id: string, title: string, description: string, status: KanbanBoardCard['status'], team: KanbanBoardCard['team'], owner: string, priority: KanbanBoardCard['priority'], points: number, order: number, color: string): KanbanBoardCard {
-  return { id, title, description, status, team, owner, priority, points, order, color,
-    tags: status === 'done' ? ['Release'] : ['Kanban', team], assignees: [owner],
-    startDate: '2026-08-03T09:00:00.000Z', endDate: '2026-08-05T17:00:00.000Z', dueDate: '2026-08-06' };
+function createCard(
+  id: string,
+  title: string,
+  description: string,
+  status: KanbanBoardCard['status'],
+  team: KanbanBoardCard['team'],
+  owner: string,
+  priority: KanbanBoardCard['priority'],
+  points: number,
+  order: number,
+  color: string,
+): KanbanBoardCard {
+  return {
+    id,
+    title,
+    description,
+    status,
+    team,
+    owner,
+    priority,
+    points,
+    order,
+    color,
+    tags: status === 'done' ? ['Release'] : ['Kanban', team],
+    assignees: [owner],
+    startDate: '2026-08-03T09:00:00.000Z',
+    endDate: '2026-08-05T17:00:00.000Z',
+    dueDate: '2026-08-06',
+  };
 }
 
 export const KANBAN_BOARD_COLUMNS: ColumnRegular[] = [
@@ -102,7 +148,9 @@ export const KANBAN_BOARD_COLUMNS: ColumnRegular[] = [
   { prop: 'points', name: 'Points', size: 90 },
 ];
 
-export function resolveKanbanBoardRows(rows?: KanbanBoardCard[]): KanbanBoardCard[] {
+export function resolveKanbanBoardRows(
+  rows?: KanbanBoardCard[],
+): KanbanBoardCard[] {
   return Array.isArray(rows) && rows.length ? rows : KANBAN_BOARD_ROWS;
 }
 
@@ -116,38 +164,89 @@ export function createKanbanBoardConfig(): KanbanConfig<KanbanBoardCard> {
     swimlaneField: 'team',
     swimlanes: [
       { id: 'Product', title: 'Product team', collapsible: true },
-      { id: 'Platform', title: 'Platform team', collapsible: true, wipLimits: { review: 260 } },
+      {
+        id: 'Platform',
+        title: 'Platform team',
+        collapsible: true,
+        wipLimits: { review: 260 },
+      },
     ],
-    swimlaneColumn: { collapsible: true, width: 210, collapsedWidth: 52, collapsed: typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 650px)').matches },
-    card: { titleField: 'title', descriptionField: 'description', priorityField: 'priority', tagsField: 'tags',
-      assigneeField: 'assignees', startDateField: 'startDate', endDateField: 'endDate',
-      dueDateField: 'dueDate', colorField: 'color' },
+    swimlaneColumn: {
+      collapsible: true,
+      width: 210,
+      collapsedWidth: 52,
+      collapsed:
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(max-width: 650px)').matches,
+    },
+    card: {
+      titleField: 'title',
+      descriptionField: 'description',
+      priorityField: 'priority',
+      tagsField: 'tags',
+      assigneeField: 'assignees',
+      startDateField: 'startDate',
+      endDateField: 'endDate',
+      dueDateField: 'dueDate',
+      colorField: 'color',
+    },
     customization: {
       cardContent: (h, { card }) => {
         const owner = card.assignees?.[0] ?? card.owner;
         return h('div', { class: 'kanban-board-card-content' }, [
           h('div', { class: 'kanban-board-card-topline' }, [
             h('span', { class: 'kanban-board-card-id' }, String(card.id)),
-            card.priority ? h('span', {
-              class: `kanban-board-priority kanban-board-priority--${card.priority.toLowerCase()}`,
-            }, card.priority) : null,
+            card.priority
+              ? h(
+                  'span',
+                  {
+                    class: `kanban-board-priority kanban-board-priority--${card.priority.toLowerCase()}`,
+                  },
+                  card.priority,
+                )
+              : null,
           ]),
-          h('div', { class: 'kanban-board-card-title', title: card.title }, card.title),
+          h(
+            'div',
+            { class: 'kanban-board-card-title', title: card.title },
+            card.title,
+          ),
           h('div', { class: 'kanban-board-card-meta' }, [
-            owner ? h('span', { class: 'kanban-board-card-owner' }, [
-              avatarTemplate(h, { value: owner, label: owner, size: 20, index: Math.max(0, OWNERS.indexOf(owner as typeof OWNERS[number])) }),
-              h('span', { class: 'kanban-board-card-owner-name' }, owner),
-            ]) : h('span'),
-            typeof card.points === 'number' ? h('span', {
-              class: 'kanban-board-card-points', title: STORY_POINTS_LABEL,
-            }, String(card.points)) : null,
+            owner
+              ? h('span', { class: 'kanban-board-card-owner' }, [
+                  avatarTemplate(h, {
+                    value: owner,
+                    label: owner,
+                    size: 20,
+                    index: Math.max(
+                      0,
+                      OWNERS.indexOf(owner as (typeof OWNERS)[number]),
+                    ),
+                  }),
+                  h('span', { class: 'kanban-board-card-owner-name' }, owner),
+                ])
+              : h('span'),
+            typeof card.points === 'number'
+              ? h(
+                  'span',
+                  {
+                    class: 'kanban-board-card-points',
+                    title: STORY_POINTS_LABEL,
+                  },
+                  String(card.points),
+                )
+              : null,
           ]),
         ]);
       },
-      swimlaneHeader: (h, { swimlane, swimlaneColumnCollapsed }) => h('div', { class: 'kanban-board-lane-heading' }, [
-        swimlaneColumnCollapsed ? null : h('span', { class: 'kanban-board-lane-kicker' }, 'TEAM'),
-        h('strong', { class: 'kanban-board-lane-title' }, swimlane.title),
-      ]),
+      swimlaneHeader: (h, { swimlane, swimlaneColumnCollapsed }) =>
+        h('div', { class: 'kanban-board-lane-heading' }, [
+          swimlaneColumnCollapsed
+            ? null
+            : h('span', { class: 'kanban-board-lane-kicker' }, 'TEAM'),
+          h('strong', { class: 'kanban-board-lane-title' }, swimlane.title),
+        ]),
     },
     labels: { emptyColumn: 'Drop a card here' },
     cardRowHeight: 120,
@@ -162,14 +261,30 @@ export function createKanbanBoardEditor(): KanbanCardEditorDialogOptions<KanbanB
     confirmDiscard: false,
     confirmDelete: false,
     hiddenFields: ['progress'],
-    fields: [{ id: 'points', label: STORY_POINTS_LABEL, kind: 'number', field: 'points', fullWidth: false,
-      format: (value) => value === undefined ? '' : String(value),
-      parse: (value) => Number(value),
-      validate: (value) => Number(value) < 0 ? 'Story points cannot be negative.' : undefined }],
+    fields: [
+      {
+        id: 'points',
+        label: STORY_POINTS_LABEL,
+        kind: 'number',
+        field: 'points',
+        fullWidth: false,
+        format: (value) => (value === undefined ? '' : String(value)),
+        parse: (value) => Number(value),
+        validate: (value) =>
+          Number(value) < 0 ? 'Story points cannot be negative.' : undefined,
+      },
+    ],
     createDraft: ({ request }) => ({
-      title: '', description: '', priority: 'Medium', points: 3, tags: ['New'], assignees: [],
-      startDate: new Date().toISOString(), endDate: new Date(Date.now() + 86_400_000).toISOString(),
-      dueDate: new Date(Date.now() + 172_800_000).toISOString().slice(0, 10), color: '#2563eb',
+      title: '',
+      description: '',
+      priority: 'Medium',
+      points: 3,
+      tags: ['New'],
+      assignees: [],
+      startDate: new Date().toISOString(),
+      endDate: new Date(Date.now() + 86_400_000).toISOString(),
+      dueDate: new Date(Date.now() + 172_800_000).toISOString().slice(0, 10),
+      color: '#2563eb',
       team: (request.swimlaneId as KanbanBoardCard['team']) ?? 'Product',
     }),
   };
