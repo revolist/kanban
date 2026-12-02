@@ -9,6 +9,11 @@
 }
 
 .kanban-server-loading .kanban-server-loading__notice {
+  position: static;
+  inset: auto;
+  transform: none;
+  max-width: calc(100% - 32px);
+  white-space: normal;
   justify-self: start;
   margin: 8px 16px;
 }
