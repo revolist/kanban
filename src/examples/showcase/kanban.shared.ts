@@ -239,46 +239,44 @@ export function createKanbanShowcaseConfig(): KanbanConfig<KanbanShowcaseCard> {
         { prop: 'review', name: 'Review', size: 270, wipLimit: 2 },
         { prop: 'done', name: 'Done', size: 270 },
       ] satisfies KanbanColumnDefinition<KanbanShowcaseCard>[]
-    ).map(
-      (column): KanbanColumnDefinition<KanbanShowcaseCard> => ({
-        ...column,
-        columnTemplate: (h, { kanban }) =>
-          h(
-            'div',
-            {
-              class: `kanban-column-header${kanban.overWipLimit ? ' kanban-column-header--over-wip' : ''}`,
-              'data-kanban-column-prop': String(kanban.column.prop),
-            },
-            [
-              h('span', { class: 'kanban-showcase-column-heading' }, [
-                h('span', {
-                  class: `kanban-showcase-column-dot kanban-showcase-column-dot--${kanban.column.prop}`,
-                }),
-                h(
-                  'span',
-                  {
-                    class:
-                      'kanban-column-header__title kanban-showcase-column-title',
-                  },
-                  kanban.column.name ?? String(kanban.column.prop),
-                ),
-              ]),
+    ).map((column): KanbanColumnDefinition<KanbanShowcaseCard> => ({
+      ...column,
+      columnTemplate: (h, { kanban }) =>
+        h(
+          'div',
+          {
+            class: `kanban-column-header${kanban.overWipLimit ? ' kanban-column-header--over-wip' : ''}`,
+            'data-kanban-column-prop': String(kanban.column.prop),
+          },
+          [
+            h('span', { class: 'kanban-showcase-column-heading' }, [
+              h('span', {
+                class: `kanban-showcase-column-dot kanban-showcase-column-dot--${kanban.column.prop}`,
+              }),
               h(
                 'span',
-                { class: 'kanban-column-header__count' },
-                `${kanban.visibleCount} cards`,
+                {
+                  class:
+                    'kanban-column-header__title kanban-showcase-column-title',
+                },
+                kanban.column.name ?? String(kanban.column.prop),
               ),
-              kanban.column.wipLimit === undefined
-                ? null
-                : h(
-                    'span',
-                    { class: 'kanban-column-header__wip' },
-                    `${kanban.totalCount} of ${kanban.column.wipLimit} WIP`,
-                  ),
-            ],
-          ),
-      }),
-    ),
+            ]),
+            h(
+              'span',
+              { class: 'kanban-column-header__count' },
+              `${kanban.visibleCount} cards`,
+            ),
+            kanban.column.wipLimit === undefined
+              ? null
+              : h(
+                  'span',
+                  { class: 'kanban-column-header__wip' },
+                  `${kanban.totalCount} of ${kanban.column.wipLimit} WIP`,
+                ),
+          ],
+        ),
+    })),
     swimlaneField: 'team',
     swimlanes: [
       { id: 'Product', title: 'Product team', collapsible: true },
