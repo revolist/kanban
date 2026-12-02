@@ -111,10 +111,10 @@ describe('Content and approvals Kanban use case', () => {
     expect('showDropTargets' in CONTENT_APPROVALS_SCENARIO).toBe(false);
     expect(styles).toMatch(/\.kanban-card\s*\{[\s\S]*?overflow:\s*hidden/);
     expect(styles).toMatch(
-      /card-content--editorial-approval \.kanban-use-case-card-title[\s\S]*?-webkit-line-clamp:\s*2/,
+      /card-content--editorial-approval\s+\.kanban-use-case-card-title[\s\S]*?-webkit-line-clamp:\s*2/,
     );
     expect(styles).toMatch(
-      /card-content--editorial-approval \.kanban-use-case-card-title[\s\S]*?white-space:\s*normal/,
+      /card-content--editorial-approval\s+\.kanban-use-case-card-title[\s\S]*?white-space:\s*normal/,
     );
     expect(styles).toMatch(/\.kanban-use-case-editorial-proof\s*\{/);
     expect(styles).toMatch(/\.kanban-use-case-editorial-footer\s*\{/);
