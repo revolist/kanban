@@ -23,7 +23,11 @@ describe('Kanban server-loading example', () => {
         { id: 'Growth', title: 'Growth' },
       ]);
       expect(config.remote.placeholder(0)).toEqual({
-        id: 'server-1', title: '', status: 'todo', team: 'Product', order: 1_000,
+        id: 'server-1',
+        title: '',
+        status: 'todo',
+        team: 'Product',
+        order: 1_000,
       });
       expect(config.remote.placeholder(400).team).toBe('Platform');
       expect(config.remote.placeholder(700).team).toBe('Growth');
@@ -33,10 +37,18 @@ describe('Kanban server-loading example', () => {
 
       expect(result.data).toHaveLength(KANBAN_SERVER_PAGE_SIZE);
       expect(result.data[0]).toEqual({
-        id: 'server-1', title: 'Server card 1', status: 'todo', team: 'Product', order: 1_000,
+        id: 'server-1',
+        title: 'Server card 1',
+        status: 'todo',
+        team: 'Product',
+        order: 1_000,
       });
       expect(result.data.at(-1)).toEqual({
-        id: 'server-100', title: 'Server card 100', status: 'done', team: 'Product', order: 25_000,
+        id: 'server-100',
+        title: 'Server card 100',
+        status: 'done',
+        team: 'Product',
+        order: 25_000,
       });
       expect(result.total).toBe(KANBAN_SERVER_CARD_COUNT);
       expect(notify).toHaveBeenLastCalledWith(

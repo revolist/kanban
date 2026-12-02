@@ -1,8 +1,17 @@
-import { Component, Input, NO_ERRORS_SCHEMA, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  Input,
+  NO_ERRORS_SCHEMA,
+  ViewEncapsulation,
+} from '@angular/core';
 import type { OnDestroy } from '@angular/core';
 import { RevoGrid } from '@revolist/angular-datagrid';
 import type { KanbanUseCaseScenario } from './kanban-use-case-model';
-import { createKanbanUseCaseConfig, kanbanUseCaseShellClass, resolveKanbanUseCaseDark } from './kanban-use-case-model';
+import {
+  createKanbanUseCaseConfig,
+  kanbanUseCaseShellClass,
+  resolveKanbanUseCaseDark,
+} from './kanban-use-case-model';
 import { createKanbanUseCasePlugins } from './kanban-use-case-plugins';
 import { currentTheme, observeCurrentTheme } from '../theme';
 
@@ -23,16 +32,33 @@ import { currentTheme, observeCurrentTheme } from '../theme';
           </div>
           <div class="kanban-use-case-metrics">
             @for (metric of scenario.metrics; track metric.label) {
-              <div [class]="'kanban-use-case-metric kanban-use-case-metric--' + (metric.tone ?? 'neutral')">
-                <strong class="kanban-use-case-metric__value">{{ metric.value }}</strong>
-                <span class="kanban-use-case-metric__label">{{ metric.label }}</span>
+              <div
+                [class]="
+                  'kanban-use-case-metric kanban-use-case-metric--' +
+                  (metric.tone ?? 'neutral')
+                "
+              >
+                <strong class="kanban-use-case-metric__value">{{
+                  metric.value
+                }}</strong>
+                <span class="kanban-use-case-metric__label">{{
+                  metric.label
+                }}</span>
               </div>
             }
           </div>
         </div>
-        <div [class]="'kanban-use-case-status kanban-use-case-status--' + scenario.attention.tone">
+        <div
+          [class]="
+            'kanban-use-case-status kanban-use-case-status--' +
+            scenario.attention.tone
+          "
+        >
           <span class="kanban-use-case-status__dot" aria-hidden="true"></span>
-          <span><strong>{{ scenario.attention.label }}:</strong> {{ scenario.attention.detail }}</span>
+          <span
+            ><strong>{{ scenario.attention.label }}:</strong>
+            {{ scenario.attention.detail }}</span
+          >
         </div>
       </header>
       <revo-grid
@@ -59,12 +85,26 @@ export class KanbanUseCaseDemoComponent implements OnDestroy {
     this.hostIsDark = dark;
   });
 
-  get source() { return [...this.scenario.cards]; }
-  get columns() { return [...this.scenario.columns]; }
-  get plugins() { return createKanbanUseCasePlugins(this.scenario); }
-  get kanban() { return createKanbanUseCaseConfig(this.scenario); }
-  get theme() { return resolveKanbanUseCaseDark(this.scenario, this.hostIsDark) ? 'darkCompact' : 'compact'; }
-  get shellClass() { return kanbanUseCaseShellClass(this.scenario, this.hostIsDark); }
+  get source() {
+    return [...this.scenario.cards];
+  }
+  get columns() {
+    return [...this.scenario.columns];
+  }
+  get plugins() {
+    return createKanbanUseCasePlugins(this.scenario);
+  }
+  get kanban() {
+    return createKanbanUseCaseConfig(this.scenario);
+  }
+  get theme() {
+    return resolveKanbanUseCaseDark(this.scenario, this.hostIsDark)
+      ? 'darkCompact'
+      : 'compact';
+  }
+  get shellClass() {
+    return kanbanUseCaseShellClass(this.scenario, this.hostIsDark);
+  }
 
   ngOnDestroy(): void {
     this.disconnectTheme();

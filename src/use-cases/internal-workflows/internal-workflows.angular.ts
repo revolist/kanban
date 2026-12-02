@@ -8,7 +8,8 @@ import './internal-workflows.scss';
   standalone: true,
   imports: [KanbanUseCaseDemoComponent],
   encapsulation: ViewEncapsulation.None,
-  template: '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
+  template:
+    '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
 })
 export class KanbanInternalWorkflowsUseCaseComponent {
   readonly scenario = INTERNAL_WORKFLOWS_SCENARIO;

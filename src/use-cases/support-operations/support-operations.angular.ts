@@ -8,7 +8,8 @@ import { SUPPORT_OPERATIONS_SCENARIO } from './support-operations.data';
   imports: [KanbanUseCaseDemoComponent],
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./support-operations.scss'],
-  template: '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
+  template:
+    '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
 })
 export class KanbanSupportOperationsUseCaseComponent {
   readonly scenario = SUPPORT_OPERATIONS_SCENARIO;

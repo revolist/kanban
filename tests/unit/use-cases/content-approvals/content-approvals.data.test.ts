@@ -6,44 +6,80 @@ import { CONTENT_APPROVALS_SCENARIO } from '../../../../src/use-cases/content-ap
 
 describe('Content and approvals Kanban use case', () => {
   const styles = readFileSync(
-    resolve(process.cwd(), 'src/use-cases/content-approvals/content-approvals.scss'),
+    resolve(
+      process.cwd(),
+      'src/use-cases/content-approvals/content-approvals.scss',
+    ),
     'utf8',
   );
 
   it('is a complete, internally consistent scenario', () => {
-    expect(validateKanbanUseCaseScenario(CONTENT_APPROVALS_SCENARIO)).toEqual([]);
+    expect(validateKanbanUseCaseScenario(CONTENT_APPROVALS_SCENARIO)).toEqual(
+      [],
+    );
   });
 
   it('models campaign and education content across the complete workflow', () => {
     expect(CONTENT_APPROVALS_SCENARIO.cards).toHaveLength(16);
-    expect(CONTENT_APPROVALS_SCENARIO.swimlanes.map(({ id }) => id)).toEqual(['campaigns', 'education']);
-    expect(CONTENT_APPROVALS_SCENARIO.workflowColumns.map(({ prop }) => prop)).toEqual([
-      'briefed',
-      'creating',
-      'editorial',
-      'approval',
-      'publish',
+    expect(CONTENT_APPROVALS_SCENARIO.swimlanes.map(({ id }) => id)).toEqual([
+      'campaigns',
+      'education',
     ]);
+    expect(
+      CONTENT_APPROVALS_SCENARIO.workflowColumns.map(({ prop }) => prop),
+    ).toEqual(['briefed', 'creating', 'editorial', 'approval', 'publish']);
 
-    expect(CONTENT_APPROVALS_SCENARIO.cards.every((card) => card.assignees.includes(card.owner))).toBe(true);
-    expect(CONTENT_APPROVALS_SCENARIO.cards.every((card) => /^2026-(08|09)-\d{2}$/.test(card.publishDate))).toBe(true);
-    expect(CONTENT_APPROVALS_SCENARIO.cards.every((card) => card.context.includes(card.channel))).toBe(true);
-    expect(CONTENT_APPROVALS_SCENARIO.cards.every((card) => card.context.includes(card.locale))).toBe(true);
-    expect(CONTENT_APPROVALS_SCENARIO.cards.every((card) => card.handoff.includes('→'))).toBe(true);
+    expect(
+      CONTENT_APPROVALS_SCENARIO.cards.every((card) =>
+        card.assignees.includes(card.owner),
+      ),
+    ).toBe(true);
+    expect(
+      CONTENT_APPROVALS_SCENARIO.cards.every((card) =>
+        /^2026-(08|09)-\d{2}$/.test(card.publishDate),
+      ),
+    ).toBe(true);
+    expect(
+      CONTENT_APPROVALS_SCENARIO.cards.every((card) =>
+        card.context.includes(card.channel),
+      ),
+    ).toBe(true);
+    expect(
+      CONTENT_APPROVALS_SCENARIO.cards.every((card) =>
+        card.context.includes(card.locale),
+      ),
+    ).toBe(true);
+    expect(
+      CONTENT_APPROVALS_SCENARIO.cards.every((card) =>
+        card.handoff.includes('→'),
+      ),
+    ).toBe(true);
   });
 
   it('surfaces the overloaded approval queue and launch deadline risk', () => {
-    const approvalCards = CONTENT_APPROVALS_SCENARIO.cards.filter(({ status }) => status === 'approval');
-    const campaignApprovals = approvalCards.filter(({ lane }) => lane === 'campaigns');
-    const approvalColumn = CONTENT_APPROVALS_SCENARIO.workflowColumns.find(({ prop }) => prop === 'approval');
-    const campaignLane = CONTENT_APPROVALS_SCENARIO.swimlanes.find(({ id }) => id === 'campaigns');
+    const approvalCards = CONTENT_APPROVALS_SCENARIO.cards.filter(
+      ({ status }) => status === 'approval',
+    );
+    const campaignApprovals = approvalCards.filter(
+      ({ lane }) => lane === 'campaigns',
+    );
+    const approvalColumn = CONTENT_APPROVALS_SCENARIO.workflowColumns.find(
+      ({ prop }) => prop === 'approval',
+    );
+    const campaignLane = CONTENT_APPROVALS_SCENARIO.swimlanes.find(
+      ({ id }) => id === 'campaigns',
+    );
 
     expect(approvalCards).toHaveLength(4);
     expect(approvalColumn?.wipLimit).toBe(3);
     expect(campaignApprovals).toHaveLength(2);
     expect(campaignLane?.wipLimits?.approval).toBe(1);
-    expect(CONTENT_APPROVALS_SCENARIO.attention.detail).toContain('French pricing page');
-    expect(CONTENT_APPROVALS_SCENARIO.cards.find(({ id }) => id === 'CA-312')).toMatchObject({
+    expect(CONTENT_APPROVALS_SCENARIO.attention.detail).toContain(
+      'French pricing page',
+    );
+    expect(
+      CONTENT_APPROVALS_SCENARIO.cards.find(({ id }) => id === 'CA-312'),
+    ).toMatchObject({
       priority: 'Critical',
       locale: 'fr-FR',
       legalReviewer: 'Dana Cole',
@@ -53,9 +89,15 @@ describe('Content and approvals Kanban use case', () => {
   });
 
   it('distinguishes scheduled content from content already live', () => {
-    const publishCards = CONTENT_APPROVALS_SCENARIO.cards.filter(({ status }) => status === 'publish');
-    const scheduled = publishCards.filter(({ publishState }) => publishState === 'Scheduled');
-    const live = publishCards.filter(({ publishState }) => publishState === 'Live');
+    const publishCards = CONTENT_APPROVALS_SCENARIO.cards.filter(
+      ({ status }) => status === 'publish',
+    );
+    const scheduled = publishCards.filter(
+      ({ publishState }) => publishState === 'Scheduled',
+    );
+    const live = publishCards.filter(
+      ({ publishState }) => publishState === 'Live',
+    );
 
     expect(publishCards).toHaveLength(4);
     expect(scheduled).toHaveLength(2);
@@ -68,8 +110,12 @@ describe('Content and approvals Kanban use case', () => {
     expect(CONTENT_APPROVALS_SCENARIO.useSwimlanes).toBe(false);
     expect('showDropTargets' in CONTENT_APPROVALS_SCENARIO).toBe(false);
     expect(styles).toMatch(/\.kanban-card\s*\{[\s\S]*?overflow:\s*hidden/);
-    expect(styles).toMatch(/card-content--editorial-approval \.kanban-use-case-card-title[\s\S]*?-webkit-line-clamp:\s*2/);
-    expect(styles).toMatch(/card-content--editorial-approval \.kanban-use-case-card-title[\s\S]*?white-space:\s*normal/);
+    expect(styles).toMatch(
+      /card-content--editorial-approval \.kanban-use-case-card-title[\s\S]*?-webkit-line-clamp:\s*2/,
+    );
+    expect(styles).toMatch(
+      /card-content--editorial-approval \.kanban-use-case-card-title[\s\S]*?white-space:\s*normal/,
+    );
     expect(styles).toMatch(/\.kanban-use-case-editorial-proof\s*\{/);
     expect(styles).toMatch(/\.kanban-use-case-editorial-footer\s*\{/);
   });

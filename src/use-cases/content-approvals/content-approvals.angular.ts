@@ -8,7 +8,8 @@ import { CONTENT_APPROVALS_SCENARIO } from './content-approvals.data';
   standalone: true,
   imports: [KanbanUseCaseDemoComponent],
   encapsulation: ViewEncapsulation.None,
-  template: '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
+  template:
+    '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
 })
 export class KanbanContentApprovalsUseCaseComponent {
   readonly scenario = CONTENT_APPROVALS_SCENARIO;

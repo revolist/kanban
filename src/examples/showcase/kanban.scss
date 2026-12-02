@@ -55,10 +55,22 @@
   border-radius: 50%;
   box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 13%, transparent);
 }
-.kanban-showcase-column-dot--backlog { color: #64748b; background: currentColor; }
-.kanban-showcase-column-dot--progress { color: #4f7ee8; background: currentColor; }
-.kanban-showcase-column-dot--review { color: #f59e0b; background: currentColor; }
-.kanban-showcase-column-dot--done { color: #10a778; background: currentColor; }
+.kanban-showcase-column-dot--backlog {
+  color: #64748b;
+  background: currentColor;
+}
+.kanban-showcase-column-dot--progress {
+  color: #4f7ee8;
+  background: currentColor;
+}
+.kanban-showcase-column-dot--review {
+  color: #f59e0b;
+  background: currentColor;
+}
+.kanban-showcase-column-dot--done {
+  color: #10a778;
+  background: currentColor;
+}
 .kanban-showcase-column-title {
   min-width: 0;
   overflow: hidden;
@@ -167,10 +179,24 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.kanban-showcase-priority__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.kanban-showcase-priority--critical { color: #c6384f; background: #fff0f2; }
-.kanban-showcase-priority--attention { color: #b26c08; background: #fff7e6; }
-.kanban-showcase-priority--calm { color: #607086; background: #f1f4f8; }
+.kanban-showcase-priority__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.kanban-showcase-priority--critical {
+  color: #c6384f;
+  background: #fff0f2;
+}
+.kanban-showcase-priority--attention {
+  color: #b26c08;
+  background: #fff7e6;
+}
+.kanban-showcase-priority--calm {
+  color: #607086;
+  background: #f1f4f8;
+}
 .kanban-showcase-label {
   max-width: 130px;
   padding: 3px 8px;
@@ -266,9 +292,13 @@
 }
 .kanban-showcase-owner__avatar {
   flex: 0 0 auto;
-  box-shadow: 0 0 0 1.5px var(--kanban-card-background), 0 1px 3px rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 0 0 1.5px var(--kanban-card-background),
+    0 1px 3px rgba(15, 23, 42, 0.12);
 }
-.kanban-showcase-card--high { border-inline-start-width: 3px; }
+.kanban-showcase-card--high {
+  border-inline-start-width: 3px;
+}
 
 .kanban-drag-preview .kanban-showcase-card-content {
   gap: 5px;
@@ -295,24 +325,41 @@ html[data-theme='dark'] .kanban-showcase__grid,
 html[data-theme='dark'] .kanban-showcase-lane-title,
 html[data-theme='dark'] .kanban-showcase-card-title,
 .kanban-showcase__grid[theme^='dark'] .kanban-showcase-lane-title,
-.kanban-showcase__grid[theme^='dark'] .kanban-showcase-card-title { color: #edf2fb; }
+.kanban-showcase__grid[theme^='dark'] .kanban-showcase-card-title {
+  color: #edf2fb;
+}
 html[data-theme='dark'] .kanban-showcase-card-content p,
 html[data-theme='dark'] .kanban-showcase-card-meta,
 .kanban-showcase__grid[theme^='dark'] .kanban-showcase-card-content p,
-.kanban-showcase__grid[theme^='dark'] .kanban-showcase-card-meta { color: #99a5b8; }
+.kanban-showcase__grid[theme^='dark'] .kanban-showcase-card-meta {
+  color: #99a5b8;
+}
 html[data-theme='dark'] .kanban-showcase-card-id,
 html[data-theme='dark'] .kanban-showcase-lane-kicker,
 .kanban-showcase__grid[theme^='dark'] .kanban-showcase-card-id,
-.kanban-showcase__grid[theme^='dark'] .kanban-showcase-lane-kicker { color: #7f8ba0; }
+.kanban-showcase__grid[theme^='dark'] .kanban-showcase-lane-kicker {
+  color: #7f8ba0;
+}
 html[data-theme='dark'] .kanban-showcase-priority--critical,
-.kanban-showcase__grid[theme^='dark'] .kanban-showcase-priority--critical { color: #ff8b9c; background: #3b202c; }
+.kanban-showcase__grid[theme^='dark'] .kanban-showcase-priority--critical {
+  color: #ff8b9c;
+  background: #3b202c;
+}
 html[data-theme='dark'] .kanban-showcase-priority--attention,
-.kanban-showcase__grid[theme^='dark'] .kanban-showcase-priority--attention { color: #ffc669; background: #382b17; }
+.kanban-showcase__grid[theme^='dark'] .kanban-showcase-priority--attention {
+  color: #ffc669;
+  background: #382b17;
+}
 html[data-theme='dark'] .kanban-showcase-priority--calm,
-.kanban-showcase__grid[theme^='dark'] .kanban-showcase-priority--calm { color: #a9b5c8; background: #263146; }
+.kanban-showcase__grid[theme^='dark'] .kanban-showcase-priority--calm {
+  color: #a9b5c8;
+  background: #263146;
+}
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme]):not(.light) .kanban-showcase { background: var(--rv-ui-surface-sunken, #111111); }
+  html:not([data-theme]):not(.light) .kanban-showcase {
+    background: var(--rv-ui-surface-sunken, #111111);
+  }
   html:not([data-theme]):not(.light) .kanban-showcase__grid {
     --kanban-board-background: var(--rv-ui-surface-sunken, #111111);
     --kanban-surface: var(--rv-ui-surface, #1f1f1f);
@@ -324,16 +371,33 @@ html[data-theme='dark'] .kanban-showcase-priority--calm,
     --kanban-accent-strong: #8fa5ff;
   }
   html:not([data-theme]):not(.light) .kanban-showcase-lane-title,
-  html:not([data-theme]):not(.light) .kanban-showcase-card-title { color: #edf2fb; }
+  html:not([data-theme]):not(.light) .kanban-showcase-card-title {
+    color: #edf2fb;
+  }
   html:not([data-theme]):not(.light) .kanban-showcase-card-content p,
-  html:not([data-theme]):not(.light) .kanban-showcase-card-meta { color: #99a5b8; }
+  html:not([data-theme]):not(.light) .kanban-showcase-card-meta {
+    color: #99a5b8;
+  }
   html:not([data-theme]):not(.light) .kanban-showcase-card-id,
-  html:not([data-theme]):not(.light) .kanban-showcase-lane-kicker { color: #7f8ba0; }
-  html:not([data-theme]):not(.light) .kanban-showcase-priority--critical { color: #ff8b9c; background: #3b202c; }
-  html:not([data-theme]):not(.light) .kanban-showcase-priority--attention { color: #ffc669; background: #382b17; }
-  html:not([data-theme]):not(.light) .kanban-showcase-priority--calm { color: #a9b5c8; background: #263146; }
+  html:not([data-theme]):not(.light) .kanban-showcase-lane-kicker {
+    color: #7f8ba0;
+  }
+  html:not([data-theme]):not(.light) .kanban-showcase-priority--critical {
+    color: #ff8b9c;
+    background: #3b202c;
+  }
+  html:not([data-theme]):not(.light) .kanban-showcase-priority--attention {
+    color: #ffc669;
+    background: #382b17;
+  }
+  html:not([data-theme]):not(.light) .kanban-showcase-priority--calm {
+    color: #a9b5c8;
+    background: #263146;
+  }
 }
 
 @media (max-width: 720px) {
-  .kanban-showcase { min-height: 580px; }
+  .kanban-showcase {
+    min-height: 580px;
+  }
 }

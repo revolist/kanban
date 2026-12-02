@@ -16,7 +16,9 @@ const viewport = { width: 1440, height: 810 };
 const screenshotDirectory = join(docsRoot, 'public/img/kanban-use-cases');
 const videoDirectory = join(docsRoot, 'public/video/kanban-use-cases');
 const temporaryRoot = await mkdtemp(join(tmpdir(), 'kanban-use-case-media-'));
-const requested = process.argv.slice(2).filter((argument) => !argument.startsWith('-'));
+const requested = process.argv
+  .slice(2)
+  .filter((argument) => !argument.startsWith('-'));
 
 const useCases = [
   { id: 'product-delivery', title: 'Product delivery' },
@@ -56,10 +58,16 @@ async function recordUseCase(browser, useCase) {
   });
   page.on('pageerror', (error) => browserErrors.push(error.message));
 
-  await page.goto(`http://${host}:${port}/?example=${useCase.id}&capture=board`, { waitUntil: 'networkidle' });
+  await page.goto(
+    `http://${host}:${port}/?example=${useCase.id}&capture=board`,
+    { waitUntil: 'networkidle' },
+  );
   const grid = page.locator('revo-grid').first();
   await grid.waitFor({ state: 'visible', timeout: 20_000 });
-  await grid.locator('[data-kanban-card-id]').first().waitFor({ state: 'visible', timeout: 20_000 });
+  await grid
+    .locator('[data-kanban-card-id]')
+    .first()
+    .waitFor({ state: 'visible', timeout: 20_000 });
   await page.waitForTimeout(1_300);
 
   const png = join(rawDirectory, `${useCase.id}.png`);
@@ -77,29 +85,66 @@ async function recordUseCase(browser, useCase) {
   const card = grid.locator('[data-kanban-card-id]').nth(2);
   const cardBox = await card.boundingBox();
   if (cardBox) {
-    await page.mouse.move(cardBox.x + cardBox.width * 0.65, cardBox.y + cardBox.height * 0.35, { steps: 18 });
+    await page.mouse.move(
+      cardBox.x + cardBox.width * 0.65,
+      cardBox.y + cardBox.height * 0.35,
+      { steps: 18 },
+    );
     await page.mouse.down();
-    await page.mouse.move(cardBox.x + cardBox.width * 0.65 + 38, cardBox.y + cardBox.height * 0.35, { steps: 18 });
+    await page.mouse.move(
+      cardBox.x + cardBox.width * 0.65 + 38,
+      cardBox.y + cardBox.height * 0.35,
+      { steps: 18 },
+    );
     await page.mouse.up();
   }
   await page.waitForTimeout(1_350);
 
-  if (browserErrors.length) throw new Error(`${useCase.title} browser errors:\n${browserErrors.join('\n')}`);
+  if (browserErrors.length)
+    throw new Error(
+      `${useCase.title} browser errors:\n${browserErrors.join('\n')}`,
+    );
   await context.close();
   const rawVideo = await video.path();
   const screenshotTarget = join(screenshotDirectory, `${useCase.id}.webp`);
   const videoTarget = join(videoDirectory, `${useCase.id}.mp4`);
 
   await execFileAsync('ffmpeg', [
-    '-loglevel', 'error', '-y', '-i', png,
-    '-vf', 'scale=1200:675:flags=lanczos',
-    '-c:v', 'libwebp', '-quality', '80', screenshotTarget,
+    '-loglevel',
+    'error',
+    '-y',
+    '-i',
+    png,
+    '-vf',
+    'scale=1200:675:flags=lanczos',
+    '-c:v',
+    'libwebp',
+    '-quality',
+    '80',
+    screenshotTarget,
   ]);
   await execFileAsync('ffmpeg', [
-    '-loglevel', 'error', '-y', '-ss', '1.0', '-i', rawVideo,
-    '-vf', 'fps=30,scale=1200:676:flags=lanczos,format=yuv420p',
-    '-t', '5.5', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25',
-    '-movflags', '+faststart', videoTarget,
+    '-loglevel',
+    'error',
+    '-y',
+    '-ss',
+    '1.0',
+    '-i',
+    rawVideo,
+    '-vf',
+    'fps=30,scale=1200:676:flags=lanczos,format=yuv420p',
+    '-t',
+    '5.5',
+    '-an',
+    '-c:v',
+    'libx264',
+    '-preset',
+    'slow',
+    '-crf',
+    '25',
+    '-movflags',
+    '+faststart',
+    videoTarget,
   ]);
 
   console.log(`${useCase.id}: ${screenshotTarget} + ${videoTarget}`);
@@ -113,7 +158,11 @@ await access(join(root, 'dist/index.html'));
 await access(vite);
 await mkdir(screenshotDirectory, { recursive: true });
 await mkdir(videoDirectory, { recursive: true });
-const preview = spawn(vite, ['preview', '--host', host, '--port', String(port)], { cwd: root, stdio: 'ignore' });
+const preview = spawn(
+  vite,
+  ['preview', '--host', host, '--port', String(port)],
+  { cwd: root, stdio: 'ignore' },
+);
 await waitForPreview();
 const browser = await chromium.launch({ headless: true });
 

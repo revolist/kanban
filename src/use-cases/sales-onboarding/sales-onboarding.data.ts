@@ -8,9 +8,27 @@ const columns: ColumnRegular[] = [
   { prop: 'owner', name: 'Owner', size: 142, sortable: true, filter: true },
   { prop: 'status', name: 'Stage', size: 132, sortable: true, filter: true },
   { prop: 'lane', name: 'Segment', size: 124, sortable: true, filter: true },
-  { prop: 'solution', name: 'Solution', size: 190, sortable: true, filter: true },
-  { prop: 'implementation', name: 'Implementation focus', size: 220, sortable: true, filter: true },
-  { prop: 'handoff', name: 'Next handoff', size: 190, sortable: true, filter: true },
+  {
+    prop: 'solution',
+    name: 'Solution',
+    size: 190,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'implementation',
+    name: 'Implementation focus',
+    size: 220,
+    sortable: true,
+    filter: true,
+  },
+  {
+    prop: 'handoff',
+    name: 'Next handoff',
+    size: 190,
+    sortable: true,
+    filter: true,
+  },
   { prop: 'goLiveDate', name: 'Go-live', size: 118, sortable: true },
 ];
 
@@ -26,13 +44,19 @@ export const SALES_ONBOARDING_SCENARIO = {
   },
   useSwimlanes: false,
   colorScheme: 'light',
-  layout: { cardRowHeight: 268, swimlaneWidth: 176, collapsedSwimlaneWidth: 44 },
+  layout: {
+    cardRowHeight: 268,
+    swimlaneWidth: 176,
+    collapsedSwimlaneWidth: 44,
+  },
   eyebrow: 'Revenue journey · Q3 customer cohort',
   title: 'Carry customer context from first fit to first value',
-  description: 'Give sales, solution engineering, legal, and onboarding one accountable view of every customer promise, implementation handoff, and go-live date.',
+  description:
+    'Give sales, solution engineering, legal, and onboarding one accountable view of every customer promise, implementation handoff, and go-live date.',
   attention: {
     label: 'Implementation handoff needs an owner',
-    detail: 'Implementation is at 5 of 4 accounts; Strategic carries 3 against its 2-account limit, and Lumen Energy’s security handoff has no named data owner.',
+    detail:
+      'Implementation is at 5 of 4 accounts; Strategic carries 3 against its 2-account limit, and Lumen Energy’s security handoff has no named data owner.',
     tone: 'risk',
   },
   metrics: [
@@ -68,7 +92,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-610',
       title: 'Atlas Health',
       account: 'Atlas Health',
-      description: 'Confirm the clinical analytics use case and executive success measure.',
+      description:
+        'Confirm the clinical analytics use case and executive success measure.',
       status: 'qualified',
       lane: 'strategic',
       owner: 'Leah Morgan',
@@ -90,7 +115,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-611',
       title: 'Northstar Logistics',
       account: 'Northstar Logistics',
-      description: 'Map dispatch exceptions into a measurable automation design.',
+      description:
+        'Map dispatch exceptions into a measurable automation design.',
       status: 'solution',
       lane: 'strategic',
       owner: 'Noah Williams',
@@ -134,7 +160,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-613',
       title: 'Aurora Retail',
       account: 'Aurora Retail',
-      description: 'Close order-form language and protect the agreed launch window.',
+      description:
+        'Close order-form language and protect the agreed launch window.',
       status: 'contract',
       lane: 'strategic',
       owner: 'Leah Morgan',
@@ -156,7 +183,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-614',
       title: 'BluePeak Travel',
       account: 'BluePeak Travel',
-      description: 'Reconcile booking history before the final migration rehearsal.',
+      description:
+        'Reconcile booking history before the final migration rehearsal.',
       status: 'implementation',
       lane: 'strategic',
       owner: 'Maya Chen',
@@ -178,7 +206,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-615',
       title: 'Cedar Bio',
       account: 'Cedar Bio',
-      description: 'Configure role-based access for the research operations cohort.',
+      description:
+        'Configure role-based access for the research operations cohort.',
       status: 'implementation',
       lane: 'strategic',
       owner: 'Maya Chen',
@@ -200,7 +229,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-616',
       title: 'Lumen Energy',
       account: 'Lumen Energy',
-      description: 'Name the data owner required to approve the operational handoff.',
+      description:
+        'Name the data owner required to approve the operational handoff.',
       status: 'implementation',
       lane: 'strategic',
       owner: 'Jon Diaz',
@@ -223,7 +253,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-617',
       title: 'Redwood Foods',
       account: 'Redwood Foods',
-      description: 'Track first-value adoption after a successful network rollout.',
+      description:
+        'Track first-value adoption after a successful network rollout.',
       status: 'live',
       lane: 'strategic',
       owner: 'Sofia Reed',
@@ -289,7 +320,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-712',
       title: 'GreenCart',
       account: 'GreenCart',
-      description: 'Finalize the catalog import path with the customer’s operations lead.',
+      description:
+        'Finalize the catalog import path with the customer’s operations lead.',
       status: 'solution',
       lane: 'growth',
       owner: 'Iris Bell',
@@ -311,7 +343,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-713',
       title: 'Orchard Labs',
       account: 'Orchard Labs',
-      description: 'Collect the final signature and confirm the onboarding sponsor.',
+      description:
+        'Collect the final signature and confirm the onboarding sponsor.',
       status: 'contract',
       lane: 'growth',
       owner: 'Caleb Young',
@@ -333,7 +366,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-714',
       title: 'SwiftShip',
       account: 'SwiftShip',
-      description: 'Complete carrier sandbox verification before training starts.',
+      description:
+        'Complete carrier sandbox verification before training starts.',
       status: 'implementation',
       lane: 'growth',
       owner: 'Jon Diaz',
@@ -377,7 +411,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-716',
       title: 'Brightline Studio',
       account: 'Brightline Studio',
-      description: 'Review adoption signals after the team’s first live campaign.',
+      description:
+        'Review adoption signals after the team’s first live campaign.',
       status: 'live',
       lane: 'growth',
       owner: 'Sofia Reed',
@@ -399,7 +434,8 @@ export const SALES_ONBOARDING_SCENARIO = {
       id: 'REV-717',
       title: 'Harlow Commerce',
       account: 'Harlow Commerce',
-      description: 'Confirm support ownership after the successful catalog launch.',
+      description:
+        'Confirm support ownership after the successful catalog launch.',
       status: 'live',
       lane: 'growth',
       owner: 'Sofia Reed',

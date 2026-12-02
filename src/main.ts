@@ -3,12 +3,14 @@ import '@revolist/revogrid-pro/styles.css';
 import '@revolist/kanban/styles.css';
 import { resolveKanbanExample, type KanbanExampleFramework } from './examples';
 
-const framework: KanbanExampleFramework = import.meta.env.MODE === 'development'
-  ? 'ts'
-  : import.meta.env.MODE as KanbanExampleFramework;
+const framework: KanbanExampleFramework =
+  import.meta.env.MODE === 'development'
+    ? 'ts'
+    : (import.meta.env.MODE as KanbanExampleFramework);
 const example = resolveKanbanExample(window.location.search);
 const captureMode = new URLSearchParams(window.location.search).get('capture');
-if (captureMode === 'board') document.documentElement.dataset.capture = captureMode;
+if (captureMode === 'board')
+  document.documentElement.dataset.capture = captureMode;
 
 async function bootstrap() {
   switch (framework) {
@@ -34,12 +36,15 @@ async function bootstrap() {
     case 'angular': {
       await import('zone.js');
       await import('@angular/compiler');
-      document.querySelector('#app')!.innerHTML = `<${example.angularSelector}></${example.angularSelector}>`;
+      document.querySelector('#app')!.innerHTML =
+        `<${example.angularSelector}></${example.angularSelector}>`;
       const [{ bootstrapApplication }, Demo] = await Promise.all([
         import('@angular/platform-browser'),
         example.loadAngular(),
       ]);
-      await bootstrapApplication(Demo as Parameters<typeof bootstrapApplication>[0]);
+      await bootstrapApplication(
+        Demo as Parameters<typeof bootstrapApplication>[0],
+      );
       break;
     }
     default: {

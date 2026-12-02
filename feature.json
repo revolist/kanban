@@ -68,15 +68,35 @@
     }
   ],
   "recipes": [
-    { "id": "workflow-wip", "title": "Workflow and WIP rules", "summary": "Define ordered workflow columns and enforce capacity where work accumulates.", "path": "recipes/workflow-wip.ts" },
-    { "id": "swimlanes-collapse", "title": "Swimlanes and collapse", "summary": "Group work by team and keep large boards navigable with lane and column collapse.", "path": "recipes/swimlanes-collapse.ts" },
-    { "id": "card-movement", "title": "Card editing and movement", "summary": "Apply a source-backed card move and normalize ordering for application persistence.", "path": "recipes/card-movement.ts" }
+    {
+      "id": "workflow-wip",
+      "title": "Workflow and WIP rules",
+      "summary": "Define ordered workflow columns and enforce capacity where work accumulates.",
+      "path": "recipes/workflow-wip.ts"
+    },
+    {
+      "id": "swimlanes-collapse",
+      "title": "Swimlanes and collapse",
+      "summary": "Group work by team and keep large boards navigable with lane and column collapse.",
+      "path": "recipes/swimlanes-collapse.ts"
+    },
+    {
+      "id": "card-movement",
+      "title": "Card editing and movement",
+      "summary": "Apply a source-backed card move and normalize ordering for application persistence.",
+      "path": "recipes/card-movement.ts"
+    }
   ],
   "media": {
     "poster": "assets/kanban-walkthrough-poster.webp",
     "walkthroughGif": "assets/kanban-walkthrough.gif",
     "walkthroughMp4": "assets/kanban-walkthrough.mp4",
-    "screenshots": ["assets/screenshots/overview.webp", "assets/screenshots/workflow.webp", "assets/screenshots/details.webp", "assets/screenshots/result.webp"]
+    "screenshots": [
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/workflow.webp",
+      "assets/screenshots/details.webp",
+      "assets/screenshots/result.webp"
+    ]
   },
   "demoOutput": "dist"
 }

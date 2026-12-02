@@ -1,9 +1,19 @@
-import { Component, Input, NO_ERRORS_SCHEMA, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  Input,
+  NO_ERRORS_SCHEMA,
+  ViewEncapsulation,
+} from '@angular/core';
 import type { OnDestroy } from '@angular/core';
 import { RevoGrid } from '@revolist/angular-datagrid';
 import { KanbanPlugin, KanbanToolbarPlugin } from '@revolist/kanban';
 import { currentTheme, observeCurrentTheme } from '../../theme';
-import { createKanbanShowcaseConfig, KANBAN_SHOWCASE_COLUMNS, resolveKanbanRows, type KanbanShowcaseCard } from './kanban.shared';
+import {
+  createKanbanShowcaseConfig,
+  KANBAN_SHOWCASE_COLUMNS,
+  resolveKanbanRows,
+  type KanbanShowcaseCard,
+} from './kanban.shared';
 
 @Component({
   selector: 'kanban-showcase-grid',
@@ -42,7 +52,11 @@ export class KanbanShowcaseGridComponent implements OnDestroy {
     this.theme = isDark ? 'darkCompact' : 'compact';
   });
 
-  get gridRows() { return resolveKanbanRows(this.rows); }
+  get gridRows() {
+    return resolveKanbanRows(this.rows);
+  }
 
-  ngOnDestroy() { this.disconnectTheme(); }
+  ngOnDestroy() {
+    this.disconnectTheme();
+  }
 }

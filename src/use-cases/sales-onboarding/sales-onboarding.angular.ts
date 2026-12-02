@@ -8,7 +8,8 @@ import './sales-onboarding.scss';
   standalone: true,
   imports: [KanbanUseCaseDemoComponent],
   encapsulation: ViewEncapsulation.None,
-  template: '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
+  template:
+    '<kanban-use-case-demo [scenario]="scenario"></kanban-use-case-demo>',
 })
 export class KanbanSalesOnboardingUseCaseComponent {
   readonly scenario = SALES_ONBOARDING_SCENARIO;

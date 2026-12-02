@@ -4,9 +4,7 @@
     "strict": true,
     "jsx": "react-jsx",
     "noEmit": true,
-    "types": [
-      "vite/client"
-    ]
+    "types": ["vite/client"]
   },
   "include": [
     "src/examples/showcase/*.ts",

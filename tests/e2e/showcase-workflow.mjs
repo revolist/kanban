@@ -6,7 +6,8 @@ export async function verifyShowcaseWorkflow(page) {
   const action = (name) => toolbar.locator(`[data-kanban-action="${name}"]`);
   const dialog = page.locator('[data-kanban-card-editor]');
   const title = dialog.locator('[data-kanban-card-editor-field="title"]');
-  const save = () => dialog.locator('[data-kanban-card-editor-action="save"]').click();
+  const save = () =>
+    dialog.locator('[data-kanban-card-editor-action="save"]').click();
   const cards = page.locator('[data-kanban-card-id]');
   await expect(action('add')).toBeEnabled({ timeout: 15_000 });
   await expect(action('edit')).toHaveCount(0);
@@ -43,19 +44,27 @@ export async function verifyShowcaseWorkflow(page) {
   await title.fill('M2 edited card');
   await save();
   await expect(card).toContainText('M2 edited card');
-  const progress = page.locator('[data-kanban-stack][data-kanban-column-prop="progress"][data-kanban-swimlane-id="Product"]');
-  const backlog = page.locator('[data-kanban-stack][data-kanban-column-prop="backlog"][data-kanban-swimlane-id="Product"]');
+  const progress = page.locator(
+    '[data-kanban-stack][data-kanban-column-prop="progress"][data-kanban-swimlane-id="Product"]',
+  );
+  const backlog = page.locator(
+    '[data-kanban-stack][data-kanban-column-prop="backlog"][data-kanban-swimlane-id="Product"]',
+  );
   await card.dragTo(progress.first(), { targetPosition: { x: 30, y: 30 } });
-  await expect(progress.locator(`[data-kanban-card-id="${id}"]`)).toHaveCount(1);
+  await expect(progress.locator(`[data-kanban-card-id="${id}"]`)).toHaveCount(
+    1,
+  );
   await action('undo').click();
   await expect(backlog.locator(`[data-kanban-card-id="${id}"]`)).toHaveCount(1);
   await action('redo').click();
-  await expect(progress.locator(`[data-kanban-card-id="${id}"]`)).toHaveCount(1);
+  await expect(progress.locator(`[data-kanban-card-id="${id}"]`)).toHaveCount(
+    1,
+  );
   await card.click();
-  page.once('dialog', prompt => prompt.dismiss());
+  page.once('dialog', (prompt) => prompt.dismiss());
   await action('delete').click();
   await expect(card).toHaveCount(1);
-  page.once('dialog', prompt => prompt.accept());
+  page.once('dialog', (prompt) => prompt.accept());
   await action('delete').click();
   await expect(card).toHaveCount(0);
   await action('undo').click();
@@ -65,8 +74,13 @@ export async function verifyShowcaseWorkflow(page) {
   await expect(cards).toHaveCount(initial);
 
   // Simulate host source replacement; all user mutations still go through visible controls.
-  await page.locator('revo-grid').evaluate(grid => { grid.source = []; });
-  const first = page.getByRole('button', { name: 'Create first card', exact: true });
+  await page.locator('revo-grid').evaluate((grid) => {
+    grid.source = [];
+  });
+  const first = page.getByRole('button', {
+    name: 'Create first card',
+    exact: true,
+  });
   await expect(first).toBeVisible();
   await expect(action('edit')).toHaveCount(0);
   await expect(action('delete')).toHaveCount(0);

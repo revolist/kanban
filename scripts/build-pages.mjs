@@ -30,18 +30,26 @@ function legacyDemoRedirect(feature) {
 export async function assemblePages(options = {}) {
   const root = options.root ?? defaultRoot;
   const output = options.output ?? join(root, 'pages-dist');
-  const feature = options.feature ?? JSON.parse(await readFile(join(root, 'feature.json'), 'utf8'));
+  const feature =
+    options.feature ??
+    JSON.parse(await readFile(join(root, 'feature.json'), 'utf8'));
   const demoUrl = new URL(feature.liveDemoUrl);
 
   await rm(output, { recursive: true, force: true });
   await cp(join(root, feature.demoOutput), output, { recursive: true });
   await mkdir(join(output, 'demo'), { recursive: true });
-  await writeFile(join(output, 'demo', 'index.html'), legacyDemoRedirect(feature));
+  await writeFile(
+    join(output, 'demo', 'index.html'),
+    legacyDemoRedirect(feature),
+  );
   await writeFile(join(output, 'CNAME'), `${demoUrl.hostname}\n`);
 
   console.log(`GitHub Pages artifact assembled at ${output}`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   await assemblePages();
 }

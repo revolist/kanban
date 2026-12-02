@@ -1,4 +1,8 @@
-import { BasePlugin, type GridPlugin, type PluginProviders } from '@revolist/revogrid';
+import {
+  BasePlugin,
+  type GridPlugin,
+  type PluginProviders,
+} from '@revolist/revogrid';
 import { KanbanPlugin } from '@revolist/kanban';
 import type { KanbanUseCaseScenario } from './kanban-use-case-model';
 

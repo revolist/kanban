@@ -4,7 +4,9 @@ import { SUPPORT_OPERATIONS_SCENARIO } from '../../../../src/use-cases/support-o
 
 describe('Support operations Kanban use case', () => {
   it('is a complete, internally consistent scenario', () => {
-    expect(validateKanbanUseCaseScenario(SUPPORT_OPERATIONS_SCENARIO)).toEqual([]);
+    expect(validateKanbanUseCaseScenario(SUPPORT_OPERATIONS_SCENARIO)).toEqual(
+      [],
+    );
     expect(SUPPORT_OPERATIONS_SCENARIO).toMatchObject({
       colorScheme: 'dark',
       cardPresentation: 'support-ticket',
@@ -18,7 +20,9 @@ describe('Support operations Kanban use case', () => {
       'enterprise',
       'digital',
     ]);
-    expect(SUPPORT_OPERATIONS_SCENARIO.workflowColumns.map(({ prop }) => prop)).toEqual([
+    expect(
+      SUPPORT_OPERATIONS_SCENARIO.workflowColumns.map(({ prop }) => prop),
+    ).toEqual([
       'new',
       'triage',
       'investigating',
@@ -26,16 +30,21 @@ describe('Support operations Kanban use case', () => {
       'resolved',
     ]);
 
-    expect(SUPPORT_OPERATIONS_SCENARIO.cards.every((card) => (
-      card.assignees.includes(card.owner)
-      && card.account.length > 0
-      && card.slaTarget.length > 0
-      && card.channel.length > 0
-      && card.escalation.length > 0
-      && card.handoff.includes('→')
-      && card.context.includes(card.account)
-    ))).toBe(true);
-    expect(SUPPORT_OPERATIONS_SCENARIO.columns.length).toBeGreaterThanOrEqual(5);
+    expect(
+      SUPPORT_OPERATIONS_SCENARIO.cards.every(
+        (card) =>
+          card.assignees.includes(card.owner) &&
+          card.account.length > 0 &&
+          card.slaTarget.length > 0 &&
+          card.channel.length > 0 &&
+          card.escalation.length > 0 &&
+          card.handoff.includes('→') &&
+          card.context.includes(card.account),
+      ),
+    ).toBe(true);
+    expect(SUPPORT_OPERATIONS_SCENARIO.columns.length).toBeGreaterThanOrEqual(
+      5,
+    );
   });
 
   it('keeps incident-command headers separate from full-height ticket rows', () => {
@@ -46,12 +55,18 @@ describe('Support operations Kanban use case', () => {
       'waiting-on-customer': 'message',
       resolved: 'check-circle',
     });
-    expect(SUPPORT_OPERATIONS_SCENARIO.workflowColumns.every(({ prop }) => (
-      SUPPORT_OPERATIONS_SCENARIO.headerIcons?.[String(prop)]
-    ))).toBe(true);
+    expect(
+      SUPPORT_OPERATIONS_SCENARIO.workflowColumns.every(
+        ({ prop }) => SUPPORT_OPERATIONS_SCENARIO.headerIcons?.[String(prop)],
+      ),
+    ).toBe(true);
     expect(SUPPORT_OPERATIONS_SCENARIO.useSwimlanes).toBe(false);
     expect(SUPPORT_OPERATIONS_SCENARIO.layout.cardRowHeight).toBe(266);
-    expect(SUPPORT_OPERATIONS_SCENARIO.swimlanes.every(({ height }) => height === undefined)).toBe(true);
+    expect(
+      SUPPORT_OPERATIONS_SCENARIO.swimlanes.every(
+        ({ height }) => height === undefined,
+      ),
+    ).toBe(true);
     expect(SUPPORT_OPERATIONS_SCENARIO.showDropTargets).not.toBe(true);
   });
 
@@ -59,10 +74,13 @@ describe('Support operations Kanban use case', () => {
     const investigations = SUPPORT_OPERATIONS_SCENARIO.cards.filter(
       ({ status }) => status === 'investigating',
     );
-    const enterpriseInvestigations = investigations.filter(({ lane }) => lane === 'enterprise');
-    const investigationColumn = SUPPORT_OPERATIONS_SCENARIO.workflowColumns.find(
-      ({ prop }) => prop === 'investigating',
+    const enterpriseInvestigations = investigations.filter(
+      ({ lane }) => lane === 'enterprise',
     );
+    const investigationColumn =
+      SUPPORT_OPERATIONS_SCENARIO.workflowColumns.find(
+        ({ prop }) => prop === 'investigating',
+      );
     const enterpriseLane = SUPPORT_OPERATIONS_SCENARIO.swimlanes.find(
       ({ id }) => id === 'enterprise',
     );
@@ -72,7 +90,9 @@ describe('Support operations Kanban use case', () => {
     expect(enterpriseInvestigations).toHaveLength(3);
     expect(enterpriseLane?.wipLimits?.investigating).toBe(2);
     expect(SUPPORT_OPERATIONS_SCENARIO.attention.detail).toContain('5 of 4');
-    expect(SUPPORT_OPERATIONS_SCENARIO.cards.find(({ id }) => id === 'SO-8421')).toMatchObject({
+    expect(
+      SUPPORT_OPERATIONS_SCENARIO.cards.find(({ id }) => id === 'SO-8421'),
+    ).toMatchObject({
       account: 'RetailCloud',
       severity: 'P1',
       priority: 'Critical',
@@ -86,15 +106,23 @@ describe('Support operations Kanban use case', () => {
     const waiting = SUPPORT_OPERATIONS_SCENARIO.cards.filter(
       ({ status }) => status === 'waiting-on-customer',
     );
-    const resolved = SUPPORT_OPERATIONS_SCENARIO.cards.filter(({ status }) => status === 'resolved');
+    const resolved = SUPPORT_OPERATIONS_SCENARIO.cards.filter(
+      ({ status }) => status === 'resolved',
+    );
 
     expect(waiting).toHaveLength(3);
-    expect(waiting.every(({ slaState, slaTarget }) => (
-      slaState === 'Clock paused' && slaTarget === 'Paused for customer'
-    ))).toBe(true);
+    expect(
+      waiting.every(
+        ({ slaState, slaTarget }) =>
+          slaState === 'Clock paused' && slaTarget === 'Paused for customer',
+      ),
+    ).toBe(true);
     expect(resolved).toHaveLength(2);
-    expect(resolved.every(({ progress, slaState }) => (
-      progress === 100 && slaState.startsWith('Met')
-    ))).toBe(true);
+    expect(
+      resolved.every(
+        ({ progress, slaState }) =>
+          progress === 100 && slaState.startsWith('Met'),
+      ),
+    ).toBe(true);
   });
 });
