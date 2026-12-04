@@ -1,4 +1,4 @@
-import '../demo-host.css';
+import '../demo-host.scss';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/kanban/styles.css';
 import { resolveKanbanExample, type KanbanExampleFramework } from './examples';
