@@ -33,8 +33,8 @@ importers:
         specifier: 4.34.0
         version: 4.34.0
       '@revolist/kanban':
-        specifier: npm:@revolist/kanban-trial@4.8.1
-        version: '@revolist/kanban-trial@4.8.1'
+        specifier: npm:@revolist/kanban-trial@4.9.2
+        version: '@revolist/kanban-trial@4.9.2'
       '@revolist/react-datagrid':
         specifier: 4.34.0
         version: 4.34.0
@@ -42,11 +42,11 @@ importers:
         specifier: 4.34.0
         version: 4.34.0
       '@revolist/revogrid-pro':
-        specifier: npm:@revolist/rv-pro-trial@4.8.1
-        version: '@revolist/rv-pro-trial@4.8.1'
+        specifier: npm:@revolist/rv-pro-trial@4.9.2
+        version: '@revolist/rv-pro-trial@4.9.2'
       '@revolist/ui':
-        specifier: 4.7.1
-        version: 4.7.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
+        specifier: 4.9.2
+        version: 4.9.2(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
       '@revolist/vue3-datagrid':
         specifier: 4.34.0
         version: 4.34.0
@@ -1442,8 +1442,8 @@ packages:
   '@revolist/angular-datagrid@4.34.0':
     resolution: {integrity: sha512-hPiD/jJrlO+owY3dngRQ9VlplOqDJ2dFZ2RlRJRkrP0j7i/RAigmkMKbhoq9bLNPIY+JnLZyRm7DcPwQZWIPEA==}
 
-  '@revolist/kanban-trial@4.8.1':
-    resolution: {integrity: sha512-Tb5v+VAyhqdtxmvvR6DYQCfRbrhS94dnAXJM5HHUs+P59RyP9Kc4i0GkwxUOf3zRYNHd4HwX22LAaR5Zgpkscw==, tarball: https://trial.rv-grid.com/@revolist/kanban-trial/-/27e8d00c96ff6a80e8ef90710522ee1ab7fe06c4}
+  '@revolist/kanban-trial@4.9.2':
+    resolution: {integrity: sha512-9LSHgkdZrwAM4nq82nhM6bf2qw/Dqib/lX2bK7v21/64X/SxXxinqijTEXsb2N3Z9DzNYvgKY7suMhvk6j5lRw==, tarball: https://trial.rv-grid.com/@revolist/kanban-trial/-/47c80821d01136557045b284c56ad32690b1a0b7}
 
   '@revolist/react-datagrid@4.34.0':
     resolution: {integrity: sha512-KeNb2/wRWYTZkB2Vfufcomh9Y1al8yReMn6DFCbYaSMLhO4wgH2BmDIQeHVZz9q1zQFATsyiiG+VMeG0cNA6Mg==}
@@ -1451,11 +1451,11 @@ packages:
   '@revolist/revogrid@4.34.0':
     resolution: {integrity: sha512-KipxCK9uxVZw7yfKPOLt2v8qPlAIQemkll+KZqDIalWV2T4KjNJhn+PonInTNsyUncaeaEkV7Dl5Pr41VLMJ5Q==}
 
-  '@revolist/rv-pro-trial@4.8.1':
-    resolution: {integrity: sha512-nofLJpQaXFlkMX/7IGepHRT8t6QRz6hByeOuSw2Xahz5G8FZXcFpyGyw2b4QKmCvyQFil0oVUiu/g0KS5yzmqQ==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/037aabe8427908411c3056a8379a3832fa3e3510}
+  '@revolist/rv-pro-trial@4.9.2':
+    resolution: {integrity: sha512-YQE5HfB8LCZY56oBd8YTXZ7CICBtAaHVG4FOzjVPlFcc3DVrNz3Yp9zlb1/aE+RAcL5FpaCOIrHc6eueVnsLew==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/35c4413c412a62655517d9bb6ca062251fac91fa}
 
-  '@revolist/ui@4.7.1':
-    resolution: {integrity: sha512-cVhx4ZoHUSD+pV7TZh9UnJHxJRH5tgwfL7/coP95OHrJSXrLe4fyUcSAeXTbopwRATwNjwErnwC8BnaLP9izGA==}
+  '@revolist/ui@4.9.2':
+    resolution: {integrity: sha512-MTCpviuHNcLcBQ4Ql+sSu9ukxBQdqzEmo8fvWg8OXjN+1srThaldAK8vhI6ZfJQS+R+G2H8t5jGEi3wWrMad6Q==}
     peerDependencies:
       '@angular/core': '>=20'
       pdfjs-dist: ^6.4.299
@@ -4467,11 +4467,11 @@ snapshots:
       '@stencil/core': 4.43.5
       tslib: 2.8.1
 
-  '@revolist/kanban-trial@4.8.1':
+  '@revolist/kanban-trial@4.9.2':
     dependencies:
       '@fortawesome/fontawesome-free': 7.3.1
       '@revolist/revogrid': 4.34.0
-      '@revolist/rv-pro-trial': 4.8.1
+      '@revolist/rv-pro-trial': 4.9.2
       '@tanstack/query-core': 5.104.5
 
   '@revolist/react-datagrid@4.34.0':
@@ -4480,13 +4480,14 @@ snapshots:
 
   '@revolist/revogrid@4.34.0': {}
 
-  '@revolist/rv-pro-trial@4.8.1':
+  '@revolist/rv-pro-trial@4.9.2':
     dependencies:
       '@formulajs/formulajs': 4.6.1
       '@revolist/revogrid': 4.34.0
+      fflate: 0.8.3
       write-excel-file: 4.1.1
 
-  '@revolist/ui@4.7.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))':
+  '@revolist/ui@4.9.2(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))':
     optionalDependencies:
       '@angular/core': 22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1)
       react: 18.3.1
