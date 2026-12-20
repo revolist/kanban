@@ -287,15 +287,8 @@ export function createKanbanShowcaseConfig(): KanbanConfig<KanbanShowcaseCard> {
         wipLimits: { review: 1 },
       },
     ],
-    swimlaneColumn: {
-      collapsible: true,
-      width: 210,
-      collapsedWidth: 52,
-      collapsed:
-        typeof window !== 'undefined' &&
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(max-width: 650px)').matches,
-    },
+    swimlaneLayout: 'top',
+    swimlaneColumn: false,
     contextMenu: {
       hidden: { open: true },
     },
